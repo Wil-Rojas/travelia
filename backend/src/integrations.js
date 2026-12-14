@@ -25,6 +25,7 @@ export function cache(key, ttl, load) {
   if (caches.size > 500) caches.delete(caches.keys().next().value);
   return value;
 }
+export function invalidateCache(key) { caches.delete(key); }
 
 function publicProviderMessage(status) {
   if (status === 429) return 'El servicio externo alcanzó temporalmente su límite de consultas.';
@@ -239,21 +240,8 @@ function haversineKm([lonA, latA], [lonB, latB]) {
   return 6371 * 2 * Math.atan2(Math.sqrt(Math.min(1,h)), Math.sqrt(Math.max(0,1-h)));
 }
 
-function demoRoute(coordinates, mode, message) {
-  const speed = { driving: 45, walking: 4.5, cycling: 14 }[mode] || 45;
-  const factor = mode === 'driving' ? 1.28 : 1.15;
-  const segments = coordinates.slice(0, -1).map((origin, index) => {
-    const distanceKm = Number((haversineKm(origin, coordinates[index + 1]) * factor).toFixed(1));
-    return { distanceKm, durationMinutes: Math.round(distanceKm / speed * 60), demo: true };
-  });
-  return {
-    source: 'demo', demo: true, message,
-    disclaimer: 'Estimación geométrica local para demostración; no representa una ruta vial real.',
-    segments,
-    totalKm: Number(segments.reduce((total, segment) => total + segment.distanceKm, 0).toFixed(1)),
-    totalMinutes: segments.reduce((total, segment) => total + segment.durationMinutes, 0),
-    geometry: null
-  };
+function unavailableRoute(message) {
+  return { source: 'unavailable', demo: false, message, segments: [], totalKm: null, totalMinutes: null, geometry: null };
 }
 
 export async function getRoute({ coordinates, mode }) {
@@ -261,12 +249,12 @@ export async function getRoute({ coordinates, mode }) {
   const profile = ROUTE_PROFILES[mode];
   if (!profile) throw new Error('Selecciona un transporte válido.');
   if (!process.env.OPENROUTESERVICE_API_KEY) {
-    return demoRoute(coordinates, mode, 'OpenRouteService no está configurado. Se muestra una estimación de demostración.');
+    return unavailableRoute('OpenRouteService no está configurado. Distancia y duración de la ruta no disponibles.');
   }
   const key = `route:${profile}:${JSON.stringify(coordinates)}`;
   try {
     return await cache(key, CACHE_TTL.route, async () => {
-      const body = await fetchJson(`https://api.openrouteservice.org/v2/directions/${profile}/geojson`, {
+       const body = await fetchJson(`https://api.heigit.org/openrouteservice/v2/directions/${profile}/geojson`, {
         method: 'POST',
         headers: { Authorization: process.env.OPENROUTESERVICE_API_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({ coordinates })
@@ -292,7 +280,7 @@ export async function getRoute({ coordinates, mode }) {
       };
     });
   } catch (error) {
-    return demoRoute(coordinates, mode, `${error.message} Se muestra una estimación de demostración.`);
+    return unavailableRoute(`${error.message} Distancia y duración de la ruta no disponibles.`);
   }
 }
 
@@ -312,6 +300,40 @@ export function flightRoute(coordinates) {
 function rounded(value) { return value != null && Number.isFinite(Number(value)) ? Math.round(Number(value)) : null; }
 function weatherIcon(icon) { return icon ? `https://openweathermap.org/img/wn/${encodeURIComponent(icon)}@2x.png` : null; }
 
+// 5 días / pasos de 3 horas: la muestra cerca del mediodía local NO equivale
+// a una predicción de máximo/mínimo diario. No inferir alertas ni UV de esta API.
+export function normalizeOpenWeather(currentBody,forecastBody){
+ if(!Number.isFinite(currentBody?.main?.temp)||!Array.isArray(forecastBody?.list)||!forecastBody.list.length)
+   throw new Error('OpenWeather devolvió una respuesta incompleta.');
+ const offset=Number.isInteger(forecastBody.city?.timezone)&&Math.abs(forecastBody.city.timezone)<=50400?forecastBody.city.timezone:0;
+ const slots=forecastBody.list.filter(item=>Number.isSafeInteger(item?.dt)&&item.dt>0&&Number.isFinite(item?.main?.temp))
+   .sort((a,b)=>a.dt-b.dt).slice(0,40).map(item=>({
+     date:new Date((item.dt+offset)*1000).toISOString().slice(0,10),
+     localTime:new Date((item.dt+offset)*1000).toISOString().slice(11,16),
+     utcTime:new Date(item.dt*1000).toISOString(),temperatureC:rounded(item.main.temp),
+     description:item.weather?.[0]?.description||'Sin descripción disponible',iconUrl:weatherIcon(item.weather?.[0]?.icon),
+     precipitationProbabilityPercent:Number.isFinite(item.pop)&&item.pop>=0&&item.pop<=1?Math.round(item.pop*100):null,
+     precipitationMm3h:Number.isFinite(item.rain?.['3h'])?item.rain['3h']:null,
+     humidity:rounded(item.main?.humidity),windKph:Number.isFinite(item.wind?.speed)?rounded(item.wind.speed*3.6):null
+   }));
+ if(!slots.length)throw new Error('OpenWeather no devolvió intervalos horarios válidos.');
+ const daily=new Map();
+ for(const slot of slots){const hour=Number(slot.localTime.slice(0,2)),previous=daily.get(slot.date);
+   if(!previous||Math.abs(hour-12)<Math.abs(Number(previous.localTime.slice(0,2))-12))daily.set(slot.date,slot);}
+ const utc=value=>Number.isSafeInteger(value)&&value>0?new Date(value*1000).toISOString():null;
+ return {source:'openweather',demo:false,provider:'OpenWeather',consultedAt:new Date().toISOString(),timezoneOffsetSeconds:offset,
+   current:{temperatureC:rounded(currentBody.main.temp),feelsLikeC:rounded(currentBody.main.feels_like),
+     minimumC:rounded(currentBody.main.temp_min),maximumC:rounded(currentBody.main.temp_max),
+     description:currentBody.weather?.[0]?.description||'Sin descripción disponible',
+     humidity:rounded(currentBody.main.humidity),windKph:Number.isFinite(currentBody.wind?.speed)?rounded(currentBody.wind.speed*3.6):null,
+     visibilityKm:Number.isFinite(currentBody.visibility)?Math.round(currentBody.visibility/100)/10:null,
+     sunriseUtc:utc(currentBody.sys?.sunrise),sunsetUtc:utc(currentBody.sys?.sunset),
+     iconUrl:weatherIcon(currentBody.weather?.[0]?.icon)},
+   hourly:slots.slice(0,8),forecast:[...daily.values()].slice(0,5).map(slot=>({
+     date:slot.date,localTime:slot.localTime,temperatureC:slot.temperatureC,description:slot.description,
+     iconUrl:slot.iconUrl,precipitationProbabilityPercent:slot.precipitationProbabilityPercent}))};
+}
+
 export async function getWeather({ lat, lon }) {
   if (!process.env.OPENWEATHER_API_KEY) {
     return { source: 'unavailable', demo: false, current: null, forecast: [], message: 'OpenWeather no está configurado; no se muestran datos meteorológicos de demostración.' };
@@ -324,28 +346,7 @@ export async function getWeather({ lat, lon }) {
         fetchJson(`https://api.openweathermap.org/data/2.5/weather?${params}`),
         fetchJson(`https://api.openweathermap.org/data/2.5/forecast?${params}`)
       ]);
-      if (!Number.isFinite(currentBody?.main?.temp) || !Array.isArray(forecastBody?.list) || !forecastBody.list.length) throw new Error('OpenWeather devolvió una respuesta incompleta.');
-      const daily = new Map();
-      for (const item of forecastBody.list) {
-        const date = String(item.dt_txt || '').slice(0, 10);
-        if (!date) continue;
-        const previous = daily.get(date);
-        const hour = Number(String(item.dt_txt || '').slice(11, 13));
-        if (!previous || Math.abs(hour - 12) < Math.abs(previous.hour - 12)) daily.set(date, { ...item, hour });
-      }
-      return {
-        source: 'openweather', demo: false, provider: 'OpenWeather',
-        current: {
-          temperatureC: rounded(currentBody.main.temp), feelsLikeC: rounded(currentBody.main.feels_like),
-          description: currentBody.weather?.[0]?.description || 'Sin descripción disponible',
-          humidity: rounded(currentBody.main.humidity), windKph: currentBody.wind?.speed == null ? null : rounded(Number(currentBody.wind.speed) * 3.6),
-          iconUrl: weatherIcon(currentBody.weather?.[0]?.icon)
-        },
-        forecast: [...daily.values()].slice(0, 5).map(item => ({
-          date: String(item.dt_txt).slice(0, 10), temperatureC: rounded(item.main?.temp),
-          description: item.weather?.[0]?.description || 'Sin descripción disponible', iconUrl: weatherIcon(item.weather?.[0]?.icon)
-        }))
-      };
+       return normalizeOpenWeather(currentBody,forecastBody);
     });
   } catch (error) {
     return { source: 'unavailable', demo: false, current: null, forecast: [], message: error.message };

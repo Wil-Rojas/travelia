@@ -10,7 +10,7 @@ const schemaBoundary=new Error('Inicio del esquema (no se ejecuta DDL en estas p
 
 // Solo dobles de MySQL: nunca conecta ni modifica una base real.
 async function bootstrap(t,env={},connectionError=null) {
- const defaults={DB_HOST:'127.0.0.1',DB_PORT:'3306',DB_USER:'root',DB_PASSWORD:'',DB_NAME:'ecoturismo_db',DB_SSL_CA_PATH:'',DB_SKIP_CREATE:'false'};
+  const defaults={DB_HOST:'127.0.0.1',DB_PORT:'3306',DB_USER:'root',DB_PASSWORD:'',DB_NAME:'ecoturismo_db',DB_SSL_CA_PATH:'',DB_SKIP_CREATE:'false',TRAVELIA_READ_ONLY:'false'};
  const original=Object.fromEntries(Object.keys(defaults).map(key=>[key,process.env[key]]));
  Object.assign(process.env,defaults,env);
  t.after(()=>{
@@ -62,6 +62,12 @@ test('DB_SKIP_CREATE=true omite por completo la conexión administrativa y CREAT
  assert.deepEqual(events.slice(0,2),['pool.create','SELECT 1']);
  assert.equal(events.some(event=>/CREATE DATABASE|admin\./.test(event)),false);
  assert.equal(configs.length,1);assert.equal(configs[0].database,'ecoturismo_db');
+});
+
+test('TRAVELIA_READ_ONLY=true valida acceso sin DDL, migraciones ni semilla',async t=>{
+  const {events,error}=await bootstrap(t,{TRAVELIA_READ_ONLY:'true'});
+  assert.equal(error,undefined);
+  assert.deepEqual(events,['pool.create','SELECT 1']);
 });
 
 test('lee el CA desde disco y verifica certificado e identidad en ambas conexiones',async t=>{

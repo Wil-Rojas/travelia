@@ -2,7 +2,7 @@
 chcp 65001 > nul
 cd /d "%~dp0"
 echo =====================================================
-echo       ECOTURISMO INTELIGENTE - INICIO LOCAL
+ echo       TRAVELIA - INICIO LOCAL
  echo =====================================================
 where node >nul 2>nul || (echo No tienes Node.js instalado. Instala Node.js 22 o posterior. & pause & exit /b 1)
 if not exist "node_modules" (

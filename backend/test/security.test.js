@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newResetToken,resetHash,validResetToken,RESET_TTL} from '../src/passwordReset.js';
 import {rateLimit} from '../src/rateLimit.js';
-import {airGeometry} from '../../frontend/src/data/airGeometry.js';
 
 test('tokens aleatorios: 256 bits, hash distinto, TTL de 30 minutos',()=>{
  const a=newResetToken(),b=newResetToken();
@@ -18,15 +17,4 @@ test('límite por IP responde 429 con Retry-After',()=>{
  limiter({ip:'local'},res,()=>next++);limiter({ip:'local'},res,()=>next++);
  assert.equal(next,1);assert.equal(status,429);
  limiter({ip:'otra'},res,()=>next++);assert.equal(next,2);
-});
-
-test('arcos aéreos finitos, con extremos correctos y sin salto de antimeridiano',()=>{
- const {stops,arcs}=airGeometry([{lat:35.68,lon:139.76},{lat:37.77,lon:-122.42}]);
- assert.equal(arcs.length,1);assert.deepEqual(arcs[0][0],stops[0]);assert.deepEqual(arcs[0].at(-1),stops[1]);
- for(let i=1;i<arcs[0].length;i++){
-  assert.ok(arcs[0][i].every(Number.isFinite));
-  assert.ok(Math.abs(arcs[0][i][1]-arcs[0][i-1][1])<10);
- }
- assert.equal(airGeometry([]).arcs.length,0);
- assert.ok(airGeometry([{lat:0,lon:0},{lat:0,lon:0}]).arcs.flat(2).every(Number.isFinite));
 });

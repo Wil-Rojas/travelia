@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /admin
+Disallow: /mis-viajes
+Disallow: /favoritos
+Disallow: /planificar
+Disallow: /acceso
+Disallow: /recuperar
+Disallow: /restablecer
+
+# No sustituye autenticación/autorización. Sitemap requiere dominio público aprobado.

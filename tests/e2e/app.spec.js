@@ -28,6 +28,29 @@ test.beforeEach(async({page})=>{
  await page.route(/https:\/\/[^/]*(tile\.openstreetmap\.org|images\.unsplash\.com|openweathermap\.org\/img)/,route=>route.abort());
 });
 
+test('conversor público: PEN a USD y acceso desde el planificador',async({page})=>{
+  await page.goto('/monedas');
+  await expect(page.getByRole('heading',{name:'Conversor de monedas',level:1})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Convertir'})).toBeEnabled({timeout:20_000});
+  await page.getByRole('button',{name:'Convertir'}).click();
+  await expect(page.getByRole('status').filter({hasText:'No es una cotización bancaria'})).toBeVisible({timeout:20_000});
+  await page.goto('/planificar');
+  await expect(page.getByRole('region',{name:'Conversor de monedas'})).toBeVisible();
+});
+
+test('ficha de país y ciudades internacionales con procedencia accesible desde explorar',async({page})=>{
+  await page.goto('/explorar?pais=Per%C3%BA');
+  const country=page.getByRole('region',{name:'Información del país'});
+  await expect(country.getByRole('definition').filter({hasText:'Lima'})).toBeVisible({timeout:25_000});
+  await expect(country.getByText('PEN',{exact:false}).first()).toBeVisible();
+  await country.getByRole('searchbox',{name:/Buscar ciudades/}).fill('Cusco');
+  await expect(country.getByRole('listitem').filter({hasText:'Cusco'})).toBeVisible({timeout:25_000});
+  await expect(country.getByRole('link',{name:'GeoNames'})).toBeVisible();
+  await country.screenshot({path:'evidencias/integraciones/pais-peru-ciudad-cusco.png'});
+  await country.getByRole('link',{name:'Buscar destino'}).first().click();
+  await expect(page.getByRole('textbox',{name:'Buscar país, ciudad o lugar turístico'})).toHaveValue('Cusco');
+});
+
 test('navbar de escritorio y móvil: Inicio, destinos, experiencias y cuenta',async({page})=>{
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/');
@@ -50,14 +73,18 @@ test('búsqueda mundial real de país y lugar turístico, filtros y mensaje vac�
  await expect(page.locator('.destination-card h3').filter({hasText:'Eiffel'}).first()).toBeVisible({timeout:30_000});
  await expect(page.getByLabel('País',{exact:true})).toHaveValue('Francia');
  await page.locator('.destination-card-main').first().click();
- await expect(page.locator('.detail-hero h1')).toContainText('Eiffel');
+  await expect(page.locator('.detail-hero h1')).toContainText('Eiffel');
+  await expect(page.getByRole('region',{name:'Atractivos cercanos de OpenStreetMap'})).toContainText('Configura el contacto del proyecto',{timeout:15_000});
  await expect(page.locator('.aside-note')).toContainText('OpenStreetMap');
  await page.getByRole('button',{name:/Agregar a mi viaje/}).click();
  await expect(page.locator('.stop-list')).toContainText('Eiffel');
- await page.goto('/explorar?buscar=Francia');
- await expect(page.locator('.destination-card h3').filter({hasText:'Francia'}).first()).toBeVisible({timeout:30_000});
- await page.goto('/explorar?buscar=zzzxxyyqvnonexistent987654321');
- await expect(page.getByRole('heading',{name:'¡Ups! No encontramos ese destino.'})).toBeVisible({timeout:30_000});
+  await page.goto('/explorar?buscar=Francia');
+  // Photon no garantiza devolver un país para cada nombre; mostrar resultados
+  // reales o un estado vacío es correcto, nunca fabricar una ficha de Francia.
+  await expect(page.getByRole('textbox',{name:'Buscar país, ciudad o lugar turístico'})).toHaveValue('Francia');
+  await expect(page.locator('.explore-grid .destination-card').first().or(page.getByRole('heading',{name:'No hay lugares disponibles con estos filtros.'}))).toBeVisible({timeout:30_000});
+  await page.goto('/explorar?buscar=zzzxxyyqvnonexistent987654321');
+  await expect(page.getByRole('heading',{name:'No hay lugares disponibles con estos filtros.'})).toBeVisible({timeout:30_000});
  await page.getByRole('button',{name:'Limpiar filtros'}).click();
  await expect(page.locator('.destination-card')).toHaveCount(8);
  await page.getByLabel('Ciudad o región disponible').selectOption('Cusco');

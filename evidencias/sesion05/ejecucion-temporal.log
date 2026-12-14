@@ -1,0 +1,52 @@
+Ejecutando prisma validate en travelia_test_35691056d6
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+The schema at prisma\schema.prisma is valid 🚀
+Ejecutando prisma migrate dev --name init_travelia_schema en travelia_test_35691056d6
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": MySQL database "travelia_test_35691056d6" at "localhost:3306"
+
+Applying migration `20261205170348_init_travelia_schema`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261205170348_init_travelia_schema/
+    └─ migration.sql
+
+Your database is now in sync with your schema.
+
+Ejecutando prisma generate en travelia_test_35691056d6
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+
+✔ Generated Prisma Client (v7.10.1) to .\generated\prisma in 112ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+
+Ejecutando prisma migrate status en travelia_test_35691056d6
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": MySQL database "travelia_test_35691056d6" at "localhost:3306"
+
+1 migration found in prisma/migrations
+
+Database schema is up to date!
+Ejecutando semilla idempotente (dos ejecuciones) en travelia_test_35691056d6
+Semilla geográfica temporal insertada sin clima, precios ni usuarios.
+Ejecutando semilla idempotente (segunda ejecución) en travelia_test_35691056d6
+Semilla geográfica temporal insertada sin clima, precios ni usuarios.
+{"base":"travelia_test_35691056d6","tablasPrincipales":["atractivos","categorias","ciudades","climas","experiencias","itinerarios","paises","platos_tipicos","usuarios","viajes"],"clavesForaneas":11,"semilla":{"paises":8,"ciudades":11,"categorias":5,"atractivos":8}}
+Ejecutando servicios Prisma y restricciones reales en travelia_test_35691056d6
+{"base":"travelia_test_35691056d6","prismaReal":true,"relacionPaisCiudad":true,"platosCrud":true,"climaNoInventado":true,"restriccionUnicaP2002":true,"referenciaInvalidaP2003":true,"viajesConTransaccion":true,"itinerarioRelacionado":true,"propietarioProtegido":true}
+POST /api/attractions HTTP 201; id=11; SELECT MariaDB: fila existente ANTES del reinicio.
+Servidor Node detenido: PID 21620; fila SQL id 11 conservada.
+Servidor Node iniciado: PID 12172; PID anterior 21620 ya terminó.
+GET /api/attractions/11 HTTP 200; SELECT MariaDB: nombre y fecha_creacion sin cambios; seed no se ejecutó al arrancar.
+{"base":"travelia_test_35691056d6","method":"Node fetch HTTP real + SELECT MariaDB (NO Postman)","crud":{"list":200,"create":201,"show":200,"update":200,"softDelete":200,"hiddenAfterDelete":404,"invalidReference":400,"invalidData":400},"persistence":{"id":11,"previousPid":21620,"previousStopped":true,"newPid":12172,"newPidDifferent":true,"getAfterRestart":200,"sameRow":true,"createdAtUnchanged":true,"seedNotRunAtStartup":true},"schema":{"tables":10,"foreignKeys":11,"seed":{"paises":8,"ciudades":11,"categorias":5,"atractivos":8}}}

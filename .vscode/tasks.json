@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "TRAVELIA: crear primer administrador (contraseña privada)",
+      "type": "process",
+      "command": "node",
+      "args": ["scripts/create-first-admin.mjs"],
+      "options": {
+        "cwd": "${workspaceFolder}/backend",
+        "env": {"TRAVELIA_ADMIN_BOOTSTRAP_CONFIRMED": "true"}
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "echo": false,
+        "clear": false
+      },
+      "problemMatcher": []
+    }
+  ]
+}

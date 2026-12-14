@@ -1,0 +1,690 @@
+{
+  "tool": "Node Fetch",
+  "base": "http://127.0.0.1:4074",
+  "checks": [
+    {
+      "request": "01 Listar atractivos",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "02 Consultar semilla",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "03 Crear Qenqo",
+      "status": 201,
+      "expected": 201,
+      "pass": true
+    },
+    {
+      "request": "04 Actualizar Qenqo",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "05 Desactivar Qenqo",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "06 Comprobar desactivación",
+      "status": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "request": "07 Datos incompletos",
+      "status": 400,
+      "expected": 400,
+      "pass": true
+    },
+    {
+      "request": "08 Recurso inexistente",
+      "status": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "request": "09 Buscar nombre",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "10 Filtrar ciudad",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "11 Filtrar categoría",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "12 JSON inválido",
+      "status": 400,
+      "expected": 400,
+      "pass": true
+    },
+    {
+      "request": "13 ID inválido",
+      "status": 400,
+      "expected": 400,
+      "pass": true
+    },
+    {
+      "request": "14 Listar ciudades",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "15 Consultar ciudad",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "16 Crear ciudad",
+      "status": 201,
+      "expected": 201,
+      "pass": true
+    },
+    {
+      "request": "17 Actualizar ciudad",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "18 Desactivar ciudad",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "19 Confirmar desactivación ciudad",
+      "status": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "request": "Diagnóstico auth",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "Diagnóstico users",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "Diagnóstico countries",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "Diagnóstico cities",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "Diagnóstico categories",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "Diagnóstico attractions",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "Diagnóstico experiences",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "Diagnóstico dishes",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "Diagnóstico weather",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "Diagnóstico trips",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "Diagnóstico itineraries",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "Diagnóstico favorites",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "request": "Diagnóstico admin",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    }
+  ],
+  "results": [
+    {
+      "method": "GET",
+      "path": "/api/attractions",
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Operación realizada correctamente",
+        "data": [
+          {
+            "id": 1,
+            "id_ciudad": 1,
+            "id_categoria": 1,
+            "nombre": "Sacsayhuamán (ejemplo académico)",
+            "descripcion": "Referencia académica de atractivo arqueológico.",
+            "ubicacion": "Cusco, Perú",
+            "recomendaciones": "Consultar fuentes oficiales antes de visitar.",
+            "imagen_url": "",
+            "activo": true
+          },
+          {
+            "id": 2,
+            "id_ciudad": 2,
+            "id_categoria": 1,
+            "nombre": "Machu Picchu (ejemplo académico)",
+            "descripcion": "Referencia académica de patrimonio cultural.",
+            "ubicacion": "Cusco, Perú",
+            "recomendaciones": "Consultar fuentes oficiales antes de visitar.",
+            "imagen_url": "",
+            "activo": true
+          },
+          {
+            "id": 3,
+            "id_ciudad": 1,
+            "id_categoria": 1,
+            "nombre": "Qorikancha (ejemplo académico)",
+            "descripcion": "Referencia académica de atractivo cultural.",
+            "ubicacion": "Cusco, Perú",
+            "recomendaciones": "Consultar fuentes oficiales antes de visitar.",
+            "imagen_url": "",
+            "activo": true
+          },
+          {
+            "id": 4,
+            "id_ciudad": 3,
+            "id_categoria": 2,
+            "nombre": "Montaña de Siete Colores (ejemplo académico)",
+            "descripcion": "Referencia académica de atractivo natural.",
+            "ubicacion": "Cusco, Perú",
+            "recomendaciones": "Consultar fuentes oficiales antes de visitar.",
+            "imagen_url": "",
+            "activo": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/attractions/1",
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Operación realizada correctamente",
+        "data": {
+          "id": 1,
+          "id_ciudad": 1,
+          "id_categoria": 1,
+          "nombre": "Sacsayhuamán (ejemplo académico)",
+          "descripcion": "Referencia académica de atractivo arqueológico.",
+          "ubicacion": "Cusco, Perú",
+          "recomendaciones": "Consultar fuentes oficiales antes de visitar.",
+          "imagen_url": "",
+          "activo": true
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/attractions",
+      "status": 201,
+      "response": {
+        "success": true,
+        "message": "Operación realizada correctamente",
+        "data": {
+          "id": 5,
+          "id_ciudad": 1,
+          "id_categoria": 1,
+          "nombre": "Qenqo",
+          "descripcion": "Sitio arqueológico de referencia para la práctica académica.",
+          "ubicacion": "Cusco, Perú",
+          "recomendaciones": "Consultar las condiciones de visita.",
+          "imagen_url": "",
+          "activo": true
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/attractions/5",
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Operación realizada correctamente",
+        "data": {
+          "id": 5,
+          "id_ciudad": 1,
+          "id_categoria": 1,
+          "nombre": "Qenqo",
+          "descripcion": "Descripción actualizada para la sesión 4.",
+          "ubicacion": "Cusco, Perú",
+          "recomendaciones": "Consultar las condiciones de visita.",
+          "imagen_url": "",
+          "activo": true
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/attractions/5",
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Operación realizada correctamente",
+        "data": {
+          "id": 5,
+          "id_ciudad": 1,
+          "id_categoria": 1,
+          "nombre": "Qenqo",
+          "descripcion": "Descripción actualizada para la sesión 4.",
+          "ubicacion": "Cusco, Perú",
+          "recomendaciones": "Consultar las condiciones de visita.",
+          "imagen_url": "",
+          "activo": false
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/attractions/5",
+      "status": 404,
+      "response": {
+        "success": false,
+        "message": "Atractivo no encontrado"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/attractions",
+      "status": 400,
+      "response": {
+        "success": false,
+        "message": "Datos incompletos o inválidos"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/attractions/999999",
+      "status": 404,
+      "response": {
+        "success": false,
+        "message": "Atractivo no encontrado"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/attractions?nombre=Qorikancha",
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Operación realizada correctamente",
+        "data": [
+          {
+            "id": 3,
+            "id_ciudad": 1,
+            "id_categoria": 1,
+            "nombre": "Qorikancha (ejemplo académico)",
+            "descripcion": "Referencia académica de atractivo cultural.",
+            "ubicacion": "Cusco, Perú",
+            "recomendaciones": "Consultar fuentes oficiales antes de visitar.",
+            "imagen_url": "",
+            "activo": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/attractions?id_ciudad=1",
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Operación realizada correctamente",
+        "data": [
+          {
+            "id": 1,
+            "id_ciudad": 1,
+            "id_categoria": 1,
+            "nombre": "Sacsayhuamán (ejemplo académico)",
+            "descripcion": "Referencia académica de atractivo arqueológico.",
+            "ubicacion": "Cusco, Perú",
+            "recomendaciones": "Consultar fuentes oficiales antes de visitar.",
+            "imagen_url": "",
+            "activo": true
+          },
+          {
+            "id": 3,
+            "id_ciudad": 1,
+            "id_categoria": 1,
+            "nombre": "Qorikancha (ejemplo académico)",
+            "descripcion": "Referencia académica de atractivo cultural.",
+            "ubicacion": "Cusco, Perú",
+            "recomendaciones": "Consultar fuentes oficiales antes de visitar.",
+            "imagen_url": "",
+            "activo": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/attractions?id_categoria=2",
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Operación realizada correctamente",
+        "data": [
+          {
+            "id": 4,
+            "id_ciudad": 3,
+            "id_categoria": 2,
+            "nombre": "Montaña de Siete Colores (ejemplo académico)",
+            "descripcion": "Referencia académica de atractivo natural.",
+            "ubicacion": "Cusco, Perú",
+            "recomendaciones": "Consultar fuentes oficiales antes de visitar.",
+            "imagen_url": "",
+            "activo": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/attractions",
+      "status": 400,
+      "response": {
+        "error": "El formulario no contiene JSON válido."
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/attractions/abc",
+      "status": 400,
+      "response": {
+        "success": false,
+        "message": "Identificador inválido"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/cities",
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Operación realizada correctamente",
+        "data": [
+          {
+            "id": 1,
+            "nombre": "Cusco (ejemplo académico)",
+            "activo": true
+          },
+          {
+            "id": 2,
+            "nombre": "Urubamba (ejemplo académico)",
+            "activo": true
+          },
+          {
+            "id": 3,
+            "nombre": "Pitumarca (ejemplo académico)",
+            "activo": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/cities/1",
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Operación realizada correctamente",
+        "data": {
+          "id": 1,
+          "nombre": "Cusco (ejemplo académico)",
+          "activo": true
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/cities",
+      "status": 201,
+      "response": {
+        "success": true,
+        "message": "Operación realizada correctamente",
+        "data": {
+          "id": 4,
+          "nombre": "Ciudad académica de prueba",
+          "activo": true
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/cities/4",
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Operación realizada correctamente",
+        "data": {
+          "id": 4,
+          "nombre": "Ciudad académica actualizada",
+          "activo": true
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/cities/4",
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Operación realizada correctamente",
+        "data": {
+          "id": 4,
+          "nombre": "Ciudad académica actualizada",
+          "activo": false
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/cities/4",
+      "status": 404,
+      "response": {
+        "success": false,
+        "message": "Ciudad no encontrada"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/test/auth",
+      "status": 200,
+      "response": {
+        "success": true,
+        "module": "auth",
+        "message": "Módulo de auth de TRAVELIA disponible",
+        "mode": "test"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/test/users",
+      "status": 200,
+      "response": {
+        "success": true,
+        "module": "users",
+        "message": "Módulo de users de TRAVELIA disponible",
+        "mode": "test"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/test/countries",
+      "status": 200,
+      "response": {
+        "success": true,
+        "module": "countries",
+        "message": "Módulo de countries de TRAVELIA disponible",
+        "mode": "test"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/test/cities",
+      "status": 200,
+      "response": {
+        "success": true,
+        "module": "cities",
+        "message": "Módulo de cities de TRAVELIA disponible",
+        "mode": "test"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/test/categories",
+      "status": 200,
+      "response": {
+        "success": true,
+        "module": "categories",
+        "message": "Módulo de categories de TRAVELIA disponible",
+        "mode": "test"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/test/attractions",
+      "status": 200,
+      "response": {
+        "success": true,
+        "module": "attractions",
+        "message": "Módulo de attractions de TRAVELIA disponible",
+        "mode": "test"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/test/experiences",
+      "status": 200,
+      "response": {
+        "success": true,
+        "module": "experiences",
+        "message": "Módulo de experiences de TRAVELIA disponible",
+        "mode": "test"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/test/dishes",
+      "status": 200,
+      "response": {
+        "success": true,
+        "module": "dishes",
+        "message": "Módulo de dishes de TRAVELIA disponible",
+        "mode": "test"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/test/weather",
+      "status": 200,
+      "response": {
+        "success": true,
+        "module": "weather",
+        "message": "Módulo de weather de TRAVELIA disponible",
+        "mode": "test"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/test/trips",
+      "status": 200,
+      "response": {
+        "success": true,
+        "module": "trips",
+        "message": "Módulo de trips de TRAVELIA disponible",
+        "mode": "test"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/test/itineraries",
+      "status": 200,
+      "response": {
+        "success": true,
+        "module": "itineraries",
+        "message": "Módulo de itineraries de TRAVELIA disponible",
+        "mode": "test"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/test/favorites",
+      "status": 200,
+      "response": {
+        "success": true,
+        "module": "favorites",
+        "message": "Módulo de favorites de TRAVELIA disponible",
+        "mode": "test"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/test/admin",
+      "status": 200,
+      "response": {
+        "success": true,
+        "module": "admin",
+        "message": "Módulo de admin de TRAVELIA disponible",
+        "mode": "test"
+      }
+    }
+  ]
+}

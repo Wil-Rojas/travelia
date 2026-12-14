@@ -1,0 +1,12 @@
+npm run check
+Código de salida: 0
+
+> ecoturismo-inteligente@1.0.0 check
+> npm run check -w backend
+
+
+> ecoturismo-backend@1.0.0 check
+> node scripts/check-syntax.js
+
+Sintaxis correcta en src/ y scripts/.
+

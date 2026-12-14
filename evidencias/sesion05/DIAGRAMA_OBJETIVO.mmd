@@ -1,0 +1,106 @@
+%% Esquema OBJETIVO validado con Prisma; NO aplicado aún a ecoturismo_db.
+erDiagram
+  paises ||--o{ ciudades : id_pais
+  ciudades ||--o{ atractivos : id_ciudad
+  categorias ||--o{ atractivos : id_categoria
+  ciudades ||--o{ experiencias : id_ciudad
+  categorias ||--o{ experiencias : id_categoria
+  ciudades ||--o{ platos_tipicos : id_ciudad
+  ciudades ||--o| climas : id_ciudad
+  usuarios ||--o{ viajes : id_usuario
+  viajes ||--o{ itinerarios : id_viaje
+  ciudades ||--o{ itinerarios : id_ciudad
+  atractivos |o--o{ itinerarios : id_atractivo_opcional
+  usuarios { int id PK
+    string nombre
+    string apellido
+    string correo UK
+    string contrasena_hash
+    string rol
+    boolean activo
+    datetime fecha_creacion
+    datetime fecha_actualizacion }
+  paises { int id PK
+    string nombre UK
+    string codigo_iso UK
+    string continente
+    string descripcion
+    string imagen_url
+    boolean activo
+    datetime fecha_creacion
+    datetime fecha_actualizacion }
+  ciudades { int id PK
+    int id_pais FK
+    string nombre
+    string descripcion
+    decimal latitud
+    decimal longitud
+    int altitud
+    string dias_recomendados
+    string imagen_url
+    boolean activo
+    datetime fecha_creacion
+    datetime fecha_actualizacion }
+  categorias { int id PK
+    string nombre UK
+    string identificador_url UK
+    string descripcion
+    boolean activo
+    datetime fecha_creacion }
+  atractivos { int id PK
+    int id_ciudad FK
+    int id_categoria FK
+    string nombre
+    string descripcion
+    string ubicacion
+    string recomendaciones
+    string imagen_url
+    boolean activo
+    datetime fecha_creacion
+    datetime fecha_actualizacion }
+  experiencias { int id PK
+    int id_ciudad FK
+    int id_categoria FK
+    string titulo
+    string descripcion
+    string duracion
+    decimal precio_referencial
+    string imagen_url
+    boolean activo
+    datetime fecha_creacion
+    datetime fecha_actualizacion }
+  platos_tipicos { int id PK
+    int id_ciudad FK
+    string nombre
+    string descripcion
+    string ingredientes
+    string imagen_url
+    boolean activo
+    datetime fecha_creacion
+    datetime fecha_actualizacion }
+  climas { int id PK
+    int id_ciudad FK,UK
+    string condicion
+    decimal temperatura_actual
+    decimal temperatura_minima
+    decimal temperatura_maxima
+    int humedad
+    string recomendacion
+    datetime fecha_actualizacion }
+  viajes { int id PK
+    int id_usuario FK
+    string nombre
+    string descripcion
+    date fecha_inicio
+    date fecha_fin
+    string estado
+    datetime fecha_creacion
+    datetime fecha_actualizacion }
+  itinerarios { int id PK
+    int id_viaje FK
+    int id_ciudad FK
+    int id_atractivo FK
+    int orden
+    date fecha_visita
+    string notas
+    datetime fecha_creacion }

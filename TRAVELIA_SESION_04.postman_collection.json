@@ -1,0 +1,749 @@
+{
+  "info": {
+    "name": "TRAVELIA SESIÓN 04 · CRUD académico en memoria",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Ejecutar en orden, solo con TRAVELIA_HTTP_ONLY=true y TRAVELIA_SESSION04=true, NODE_ENV=development. Sin MySQL."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "attractionId",
+      "value": ""
+    },
+    {
+      "key": "cityId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Listar atractivos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/attractions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Consultar semilla",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/attractions/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Crear Qenqo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/attractions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_ciudad\": 1,\n  \"id_categoria\": 1,\n  \"nombre\": \"Qenqo\",\n  \"descripcion\": \"Sitio arqueológico de referencia para la práctica académica.\",\n  \"ubicacion\": \"Cusco, Perú\",\n  \"recomendaciones\": \"Consultar las condiciones de visita.\",\n  \"imagen_url\": \"\",\n  \"activo\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });",
+              "pm.collectionVariables.set('attractionId', pm.response.json().data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Actualizar Qenqo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/attractions/{{attractionId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_ciudad\": 1,\n  \"id_categoria\": 1,\n  \"nombre\": \"Qenqo\",\n  \"descripcion\": \"Descripción actualizada para la sesión 4.\",\n  \"ubicacion\": \"Cusco, Perú\",\n  \"recomendaciones\": \"Consultar las condiciones de visita.\",\n  \"imagen_url\": \"\",\n  \"activo\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Desactivar Qenqo",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/attractions/{{attractionId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Comprobar desactivación",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/attractions/{{attractionId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Datos incompletos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/attractions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Recurso inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/attractions/999999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Buscar nombre",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/attractions?nombre=Qorikancha"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Filtrar ciudad",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/attractions?id_ciudad=1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Filtrar categoría",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/attractions?id_categoria=2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 JSON inválido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/attractions",
+        "body": {
+          "mode": "raw",
+          "raw": "{invalid",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Error JSON del middleware HTTP', () => pm.expect(pm.response.json()).to.have.property('error'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 ID inválido",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/attractions/abc"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Listar ciudades",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/cities"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Consultar ciudad",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/cities/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Crear ciudad",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/cities",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ciudad académica de prueba\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });",
+              "pm.collectionVariables.set('cityId', pm.response.json().data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Actualizar ciudad",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/cities/{{cityId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ciudad académica actualizada\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Desactivar ciudad",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/cities/{{cityId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 Confirmar desactivación ciudad",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/cities/{{cityId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnóstico auth",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/test/auth"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnóstico users",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/test/users"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnóstico countries",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/test/countries"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnóstico cities",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/test/cities"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnóstico categories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/test/categories"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnóstico attractions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/test/attractions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnóstico experiences",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/test/experiences"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnóstico dishes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/test/dishes"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnóstico weather",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/test/weather"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnóstico trips",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/test/trips"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnóstico itineraries",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/test/itineraries"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnóstico favorites",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/test/favorites"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnóstico admin",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/test/admin"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON estructurado', () => { const body=pm.response.json(); pm.expect(body).to.have.property('success'); pm.expect(body).to.have.property('message'); pm.expect(body).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

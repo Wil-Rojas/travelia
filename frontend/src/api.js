@@ -1,6 +1,14 @@
-// Vite usa su proxy en desarrollo. En una compilación local/preview se conecta
-// directamente al backend para evitar que el servidor estático responda HTML a /api.
-const API=(import.meta.env.VITE_API_URL || (import.meta.env.DEV?'':'http://localhost:4000')).replace(/\/$/,'');
+// Desarrollo usa el proxy Vite; producción requiere /api en el mismo origen
+// (proxy HTTPS) o VITE_API_URL configurado. Nunca incluir localhost en un build público.
+const API=(import.meta.env.VITE_API_URL || '').replace(/\/$/,'');
+export async function downloadTripPdf(id,token){
+ const response=await fetch(`${API}/api/trips/${encodeURIComponent(id)}/pdf`,{headers:{Authorization:`Bearer ${token}`}});
+ if(!response.ok)throw new Error('No se pudo descargar el PDF de este viaje.');
+ if(!response.headers.get('content-type')?.includes('application/pdf'))throw new Error('El servidor no devolvió un PDF válido.');
+ const blob=await response.blob(),url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download=`travelia-viaje-${id}.pdf`;document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60_000);
+}
 export async function request(path,{method='GET',body,token,signal,keepalive=false}={}){
  let res;
  try{res=await fetch(`${API}/api${path}`,{

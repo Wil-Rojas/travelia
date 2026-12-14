@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';
 import {Link,useNavigate,useSearchParams} from 'react-router-dom';
 import {CalendarDays,ArrowRight,Plus,Trash2,Copy,Pencil,Leaf,AlertCircle,LogIn} from 'lucide-react';
-import {request,dateNice} from '../api';
+import {request,dateNice,downloadTripPdf} from '../api';
 import {useAuth} from '../context/AuthContext';
 import {EmptyState} from '../components/Common';
 
@@ -83,7 +83,9 @@ export default function SavedTrips(){
       <p className="trip-row-route">{trip.stops.map(stop=>stop.name).join(' → ')}</p>
        <p className="trip-row-meta">{trip.stops.length} {trip.stops.length===1?'destino':'destinos'} · {trip.transport_mode==='flight'?'En avión · conexión orientativa':trip.transport_mode==='walking'?'A pie':trip.transport_mode==='cycling'?'En bicicleta':'En auto'}</p>
      </div>
-     <div className="trip-row-actions">
+      <div className="trip-row-actions">
+        <Link to={`/mis-viajes/${trip.id}/presupuesto`}>Presupuesto y gastos</Link>
+        <button type="button" disabled={Boolean(busy)} onClick={async()=>{setBusy(trip.id);try{await downloadTripPdf(trip.id,token)}catch(e){setError(e.message)}finally{setBusy('')}}}>Descargar PDF</button>
        <button type="button" disabled={Boolean(busy)} onClick={()=>navigate(`/planificar?edit=${trip.id}`)}><Pencil size={15}/> Editar</button>
        <button type="button" disabled={Boolean(busy)} onClick={()=>duplicate(trip.id)}><Copy size={15}/> Duplicar</button>
        <button type="button" className="delete-trip" disabled={Boolean(busy)} onClick={()=>remove(trip.id)} aria-label={`Eliminar ${trip.title}`} title="Eliminar itinerario"><Trash2 size={16}/></button>

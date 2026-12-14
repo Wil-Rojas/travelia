@@ -1,0 +1,35 @@
+{
+  "base": "travelia_test_5d011923bd",
+  "method": "Node fetch HTTP real + SELECT MariaDB (NO Postman)",
+  "crud": {
+    "list": 200,
+    "create": 201,
+    "show": 200,
+    "update": 200,
+    "softDelete": 200,
+    "hiddenAfterDelete": 404,
+    "invalidReference": 400,
+    "invalidData": 400
+  },
+  "persistence": {
+    "id": 11,
+    "previousPid": 12736,
+    "previousStopped": true,
+    "newPid": 12956,
+    "newPidDifferent": true,
+    "getAfterRestart": 200,
+    "sameRow": true,
+    "createdAtUnchanged": true,
+    "seedNotRunAtStartup": true
+  },
+  "schema": {
+    "tables": 10,
+    "foreignKeys": 15,
+    "seed": {
+      "paises": 8,
+      "ciudades": 11,
+      "categorias": 5,
+      "atractivos": 8
+    }
+  }
+}

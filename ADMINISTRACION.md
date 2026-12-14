@@ -1,5 +1,7 @@
 # Administración, MySQL y recuperación
 
+> **Actualización de autenticación en `travelia_bd`:** el inicio de sesión público `/acceso` detecta el rol devuelto por el backend y, si es `admin`, inicia también una sesión administrativa independiente usando las credenciales introducidas en ese formulario y redirige a `/admin`. El JWT público **no contiene un rol autorizador**: `/api/admin/*` solo acepta la sesión opaca y revalida `ADMINISTRADOR`, estado y versión en MariaDB. El enlace «Panel administrativo» permite volver desde la página pública; cerrar sesión desde la cabecera pública revoca ambas sesiones. El acceso directo `/admin/login` sigue disponible. Las instrucciones sobre `ecoturismo_db` que siguen son históricas, no corresponden a la base actual.
+
 ## Revisión de la base real
 
 Conexión comprobada a `ecoturismo_db`, **MariaDB 10.4.32**, usando las variables privadas existentes. Antes de cambiar archivos se verificaron tablas, columnas, motores, índices y claves foráneas. `users.id` es `CHAR(36)`, clave primaria, InnoDB, charset `utf8mb4`, collation `utf8mb4_unicode_ci`; los UUID relacionados son compatibles. Las referencias a destinos usan `VARCHAR(80)` de forma consistente.

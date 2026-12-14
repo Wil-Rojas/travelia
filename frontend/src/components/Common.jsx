@@ -13,9 +13,9 @@ export function placeLabel(destination){
  return `${region}, ${country}`;
 }
 
-export function DestinationImage({destination,className='',style={},priority=false,useCard=false,showNote=true}){
- const state=useDestinationPhotos(destination);
- const media=(useCard?state.card:state.hero)||state.hero||state.card;
+export function DestinationImage({destination,className='',style={},priority=false,useCard=false,showNote=true,verifiedMedia=null,onImageError}){
+  const state=useDestinationPhotos(destination);
+  const media=verifiedMedia||(useCard?state.card:state.hero)||state.hero||state.card;
  const [failed,setFailed]=useState(false);
  useEffect(()=>{setFailed(false)},[media?.src]);
  const fallback=!media?.src||failed;
@@ -24,18 +24,19 @@ export function DestinationImage({destination,className='',style={},priority=fal
  return <div className={`destination-image ${fallback?'is-fallback':''} ${className}`} style={style}>
   <img
    src={src}
-   alt={fallback?`Imagen de referencia de paisaje para ${label}`:media.alt||label}
-   loading={priority?'eager':'lazy'}
-   fetchPriority={priority?'high':'auto'}
-   onError={()=>{if(!failed)setFailed(true)}}
-  />
-  {fallback&&showNote&&<span className="destination-photo-note">{state.loading?'Buscando fotografía…':'Imagen de referencia'}</span>}
+     alt={fallback?`Marcador gráfico: no hay fotografía verificada de ${label}`:media.alt||label}
+    width="1200" height="800"
+    loading={priority?'eager':'lazy'}
+    fetchPriority={priority?'high':'auto'}
+    onError={()=>{if(!failed){setFailed(true);onImageError?.()}}}
+   />
+    {fallback&&showNote&&<span className="destination-photo-note">Sin imagen verificada</span>}
  </div>;
 }
 
 function photoCredit(state){
  const photo=state.card||state.hero;
- return state.source==='unsplash'&&photo?.author?photo:null;
+  return photo?.author?photo:null;
 }
 
 function CreditLink({photo}){
@@ -45,8 +46,8 @@ function CreditLink({photo}){
   href={photo.photoUrl||photo.authorUrl}
   target="_blank"
   rel="noreferrer"
-  aria-label={`Fotografía de referencia de ${photo.author} en Unsplash`}
- >Foto de referencia: {photo.author} / Unsplash</a>;
+   aria-label={`Fotografía de ${photo.author}; ver origen y licencia`}
+  >Foto: {photo.author} · {photo.license||'Unsplash'}</a>;
 }
 
 export function DestinationCard({destination,compact=false,priority=false}){
@@ -66,40 +67,15 @@ export function DestinationCard({destination,compact=false,priority=false}){
  </article>;
 }
 
-export function DestinationTile({destination,primary=false,priority=false}){
- const state=useDestinationPhotos(destination);
- return <article className={`destination-tile ${primary?'primary':''}`}>
-  <Link className="destination-tile-main" to={`/destinos/${destination.id}`}>
-   <DestinationImage destination={destination} className="destination-tile-media" useCard priority={priority}/>
-   <div className="destination-tile-caption">
-    <span className="destination-tile-meta">{destination.category} · {destination.region}</span>
-    <h3>{destination.name}</h3>
-    <span className="destination-tile-link">Explorar <ArrowRight size={14}/></span>
-   </div>
-  </Link>
-  <CreditLink photo={photoCredit(state)}/>
- </article>;
-}
-
-export function SectionHeading({eyebrow,title,desc,action,href}){
- return <div className="section-head">
-  <div className="section-head-copy">
-   {eyebrow&&<span className="kicker">{eyebrow}</span>}
-   <h2>{title}</h2>
-   {desc&&<p>{desc}</p>}
-  </div>
-  {action&&href&&<Link className="inline-link" to={href}>{action}<ArrowRight size={16}/></Link>}
- </div>;
-}
-
 export function ApiNotice({kind='general',source,children}){
  if(!source&&!children)return null;
  if(source==='not-required')return null;
  const text=children||({
-   openrouteservice:'Ruta calculada con OpenRouteService.',
+    openrouteservice:<>Ruta calculada con <a href="https://openrouteservice.org/" target="_blank" rel="noreferrer">OpenRouteService / HeiGIT</a> sobre datos <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>. Datos de ruta bajo CC BY-SA 4.0.</>,
    'air-direct':'Conexión aérea ilustrativa, no una ruta de vuelo comercial.',
   demo:'Estimación aproximada (DEMO). No representa una ruta vial real.',
-  openweather:'Datos meteorológicos de OpenWeather.',
+   openweather:'Datos meteorológicos de OpenWeather.',
+   'openweather-cache':'Última lectura guardada de OpenWeather; puede estar desactualizada y no representa clima en tiempo real.',
   unsplash:'Fotografías de Unsplash.',
   fallback:'Se muestran imágenes de referencia del destino.',
   unavailable:'Los datos en vivo no están disponibles en este momento.',
@@ -113,8 +89,8 @@ export function ApiNotice({kind='general',source,children}){
  return <p className="api-notice">{text}</p>;
 }
 
-export function EmptyState({icon:Icon=Compass,title,desc,children}){
- return <div className="empty-state">
+export function EmptyState({icon:Icon=Compass,title,desc,children,role}){
+  return <div className="empty-state" role={role}>
   <span className="empty-icon"><Icon size={24}/></span>
   <h3>{title}</h3>
   <p>{desc}</p>

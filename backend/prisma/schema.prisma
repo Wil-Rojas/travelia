@@ -1,0 +1,369 @@
+// Diez entidades académicas y extensiones explícitas de compatibilidad.
+// Esquema definitivo de travelia_bd. La base histórica ecoturismo_db se conserva.
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum UserRole {
+  VIAJERO
+  ADMINISTRADOR
+}
+
+enum TripStatus {
+  BORRADOR
+  PLANIFICADO
+  COMPLETADO
+}
+
+model User {
+  id        Int @id @default(autoincrement())
+  firstName String @map("nombre") @db.VarChar(100)
+  lastName  String @map("apellido") @db.VarChar(100)
+  email     String @unique @map("correo") @db.VarChar(150)
+  passwordHash String @map("contrasena_hash") @db.VarChar(255)
+  role      UserRole @default(VIAJERO) @map("rol")
+  active    Boolean @default(true) @map("activo")
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  updatedAt DateTime @updatedAt @map("fecha_actualizacion")
+  authVersion Int @default(0) @map("version_autenticacion")
+  trips Trip[]
+  favorites Favorite[]
+  resetTokens PasswordResetToken[]
+
+  @@map("usuarios")
+}
+
+model Country {
+  id Int @id @default(autoincrement())
+  name String @unique @map("nombre") @db.VarChar(120)
+  isoCode String @unique @map("codigo_iso") @db.VarChar(3)
+  continent String @map("continente") @db.VarChar(60)
+  provider String @default("catalog") @map("proveedor") @db.VarChar(30)
+  lastSyncedAt DateTime? @map("fecha_sincronizacion")
+  description String? @map("descripcion") @db.Text
+  imageUrl String? @map("imagen_url") @db.VarChar(500)
+  active Boolean @default(true) @map("activo")
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  updatedAt DateTime @updatedAt @map("fecha_actualizacion")
+  cities City[]
+  favorites Favorite[]
+
+  @@map("paises")
+}
+
+model City {
+  id Int @id @default(autoincrement())
+  countryId Int @map("id_pais")
+  name String @map("nombre") @db.VarChar(120)
+  description String? @map("descripcion") @db.Text
+  latitude Decimal? @map("latitud") @db.Decimal(10, 7)
+  longitude Decimal? @map("longitud") @db.Decimal(10, 7)
+  altitude Int? @map("altitud")
+  recommendedDays String? @map("dias_recomendados") @db.VarChar(50)
+  imageUrl String? @map("imagen_url") @db.VarChar(500)
+  active Boolean @default(true) @map("activo")
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  updatedAt DateTime @updatedAt @map("fecha_actualizacion")
+  // Extensiones de compatibilidad del catálogo de ciudades.
+  externalKey String? @unique @map("identificador_externo") @db.VarChar(80)
+  region String? @map("region") @db.VarChar(120)
+  provider String @default("catalog") @map("proveedor") @db.VarChar(30)
+  placeType String @default("city") @map("tipo_lugar") @db.VarChar(30)
+  duration String? @map("duracion") @db.VarChar(50)
+  altitudeLabel String? @map("altitud_texto") @db.VarChar(50)
+  highlightsJson String @default("[]") @map("destacados_json") @db.LongText
+  featured Boolean @default(false) @map("destacado")
+  country Country @relation(fields: [countryId], references: [id], onDelete: Restrict)
+  attractions Attraction[]
+  experiences Experience[]
+  dishes Dish[]
+  favorites Favorite[]
+  weather Weather?
+  itineraryStops ItineraryStop[]
+  geonamesIdentity CityGeoIdentity?
+  osmReferences CityOsmReference[]
+
+  @@index([countryId])
+  @@map("ciudades")
+}
+
+model Category {
+  id Int @id @default(autoincrement())
+  name String @unique @map("nombre") @db.VarChar(80)
+  slug String @unique @map("identificador_url") @db.VarChar(80)
+  description String? @map("descripcion") @db.VarChar(255)
+  active Boolean @default(true) @map("activo")
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  attractions Attraction[]
+  experiences Experience[]
+
+  @@map("categorias")
+}
+
+model Attraction {
+  id Int @id @default(autoincrement())
+  cityId Int @map("id_ciudad")
+  categoryId Int @map("id_categoria")
+  name String @map("nombre") @db.VarChar(160)
+  description String @map("descripcion") @db.Text
+  location String @map("ubicacion") @db.VarChar(255)
+  recommendations String? @map("recomendaciones") @db.Text
+  imageUrl String? @map("imagen_url") @db.VarChar(500)
+  active Boolean @default(true) @map("activo")
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  updatedAt DateTime @updatedAt @map("fecha_actualizacion")
+  // Extensiones para puntos turísticos internacionales con ID estable.
+  externalKey String? @unique @map("identificador_externo") @db.VarChar(80)
+  provider String @default("catalog") @map("proveedor") @db.VarChar(30)
+  placeType String @default("place") @map("tipo_lugar") @db.VarChar(30)
+  latitude Decimal? @map("latitud") @db.Decimal(10, 7)
+  longitude Decimal? @map("longitud") @db.Decimal(10, 7)
+  duration String? @map("duracion") @db.VarChar(50)
+  highlightsJson String @default("[]") @map("destacados_json") @db.LongText
+  featured Boolean @default(false) @map("destacado")
+  city City @relation(fields: [cityId], references: [id], onDelete: Restrict)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  itineraryStops ItineraryStop[]
+  favorites Favorite[]
+
+  @@index([cityId])
+  @@index([categoryId])
+  @@map("atractivos")
+}
+
+// Solo referencias locales verificadas; las claves externas de proveedor
+// requieren su propia revisión de licencias antes de persistirlas.
+model Favorite {
+  id Int @id @default(autoincrement())
+  userId Int @map("id_usuario")
+  targetKey String @map("clave_destino") @db.VarChar(80)
+  countryId Int? @map("id_pais")
+  cityId Int? @map("id_ciudad")
+  attractionId Int? @map("id_atractivo")
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+  country Country? @relation(fields:[countryId], references:[id], onDelete:Restrict)
+  city City? @relation(fields:[cityId], references:[id], onDelete:Restrict)
+  attraction Attraction? @relation(fields:[attractionId], references:[id], onDelete:Restrict)
+  @@unique([userId,targetKey])
+  @@index([countryId])
+  @@index([cityId])
+  @@index([attractionId])
+  @@map("favoritos")
+}
+
+// GeoNames CC BY 4.0 (identidad/verificación) y QID Wikidata CC0.
+// No importar textos Wikipedia ni atributos OSM a esta tabla.
+model CityGeoIdentity {
+  id Int @id @default(autoincrement())
+  cityId Int @unique @map("id_ciudad")
+  geonamesId Int @unique @map("id_geonames")
+  wikidataId String @unique @map("id_wikidata") @db.VarChar(20)
+  latitude Decimal @map("latitud_geonames") @db.Decimal(10,7)
+  longitude Decimal @map("longitud_geonames") @db.Decimal(10,7)
+  sourceUrl String @map("url_geonames") @db.VarChar(200)
+  license String @default("CC BY 4.0") @map("licencia_geonames") @db.VarChar(30)
+  consultedAt DateTime @map("fecha_consulta")
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  city City @relation(fields:[cityId],references:[id],onDelete:Restrict)
+  @@map("identidades_geonames_ciudad")
+}
+
+// Referencias de identidad OSM en colección segregada: no copiar etiquetas,
+// nombres, imágenes ni geometrías ODbL a fichas editoriales del catálogo.
+model CityOsmReference {
+  id Int @id @default(autoincrement())
+  cityId Int @map("id_ciudad")
+  osmType String @map("tipo_osm") @db.VarChar(8)
+  osmId BigInt @map("id_osm") @db.UnsignedBigInt
+  sourceUrl String @map("url_objeto") @db.VarChar(160)
+  license String @default("ODbL 1.0") @map("licencia") @db.VarChar(30)
+  consultedAt DateTime @map("fecha_consulta")
+  sourceUpdatedAt DateTime? @map("fecha_base_osm")
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  city City @relation(fields:[cityId],references:[id],onDelete:Restrict)
+  @@unique([osmType,osmId])
+  @@index([cityId])
+  @@map("referencias_osm_ciudad")
+}
+
+model Experience {
+  id Int @id @default(autoincrement())
+  cityId Int @map("id_ciudad")
+  categoryId Int @map("id_categoria")
+  title String @map("titulo") @db.VarChar(160)
+  description String @map("descripcion") @db.Text
+  duration String? @map("duracion") @db.VarChar(60)
+  referencePrice Decimal? @map("precio_referencial") @db.Decimal(10, 2)
+  imageUrl String? @map("imagen_url") @db.VarChar(500)
+  active Boolean @default(true) @map("activo")
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  updatedAt DateTime @updatedAt @map("fecha_actualizacion")
+  city City @relation(fields: [cityId], references: [id], onDelete: Restrict)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@index([cityId])
+  @@index([categoryId])
+  @@map("experiencias")
+}
+
+model Dish {
+  id Int @id @default(autoincrement())
+  cityId Int @map("id_ciudad")
+  name String @map("nombre") @db.VarChar(140)
+  description String @map("descripcion") @db.Text
+  ingredients String? @map("ingredientes") @db.Text
+  imageUrl String? @map("imagen_url") @db.VarChar(500)
+  active Boolean @default(true) @map("activo")
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  updatedAt DateTime @updatedAt @map("fecha_actualizacion")
+  city City @relation(fields: [cityId], references: [id], onDelete: Restrict)
+
+  @@index([cityId])
+  @@map("platos_tipicos")
+}
+
+model Weather {
+  id Int @id @default(autoincrement())
+  cityId Int @unique @map("id_ciudad")
+  condition String @map("condicion") @db.VarChar(80)
+  currentTemperature Decimal @map("temperatura_actual") @db.Decimal(5, 2)
+  minimumTemperature Decimal @map("temperatura_minima") @db.Decimal(5, 2)
+  maximumTemperature Decimal @map("temperatura_maxima") @db.Decimal(5, 2)
+  humidity Int? @map("humedad")
+  recommendation String? @map("recomendacion") @db.Text
+  updatedAt DateTime @updatedAt @map("fecha_actualizacion")
+  city City @relation(fields: [cityId], references: [id], onDelete: Cascade)
+
+  @@map("climas")
+}
+
+model Trip {
+  id Int @id @default(autoincrement())
+  userId Int @map("id_usuario")
+  name String @map("nombre") @db.VarChar(160)
+  description String? @map("descripcion") @db.Text
+  startDate DateTime? @map("fecha_inicio") @db.Date
+  endDate DateTime? @map("fecha_fin") @db.Date
+  status TripStatus @default(PLANIFICADO) @map("estado")
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  updatedAt DateTime @updatedAt @map("fecha_actualizacion")
+  // Compatibilidad del planificador: geometría y tiempos no son datos académicos.
+  transportMode String @default("driving") @map("modo_transporte") @db.VarChar(20)
+  routeSource String @default("demo") @map("fuente_ruta") @db.VarChar(20)
+  routeGeometryJson String? @map("geometria_ruta_json") @db.LongText
+  routeTotalKm Decimal? @map("distancia_total_km") @db.Decimal(10, 1)
+  routeTotalMinutes Int? @map("duracion_total_min")
+  routeCalculatedAt DateTime? @map("fecha_calculo_ruta")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  itineraryStops ItineraryStop[]
+  segments TripSegment[]
+  budget TripBudget?
+
+  @@index([userId])
+  @@map("viajes")
+}
+
+model TripBudget {
+  id Int @id @default(autoincrement())
+  tripId Int @unique @map("id_viaje")
+  currency String @map("moneda") @db.Char(3)
+  total Decimal @map("presupuesto_total") @db.Decimal(16,2)
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  updatedAt DateTime @updatedAt @map("fecha_actualizacion")
+  trip Trip @relation(fields:[tripId], references:[id], onDelete:Cascade)
+  expenses TripExpense[]
+  @@map("presupuestos_viaje")
+}
+
+model TripExpense {
+  id Int @id @default(autoincrement())
+  budgetId Int @map("id_presupuesto")
+  category String @map("categoria") @db.VarChar(24)
+  description String @map("descripcion") @db.VarChar(240)
+  planned Boolean @default(false) @map("previsto")
+  originalCurrency String @map("moneda_original") @db.Char(3)
+  originalAmount Decimal @map("importe_original") @db.Decimal(16,2)
+  convertedAmount Decimal @map("importe_convertido") @db.Decimal(16,2)
+  appliedRate Decimal @map("tasa_aplicada") @db.Decimal(20,10)
+  rateDate DateTime? @map("fecha_tasa") @db.Date
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  budget TripBudget @relation(fields:[budgetId], references:[id], onDelete:Cascade)
+  @@index([budgetId])
+  @@map("gastos_viaje")
+}
+
+model ItineraryStop {
+  id Int @id @default(autoincrement())
+  tripId Int @map("id_viaje")
+  cityId Int @map("id_ciudad")
+  attractionId Int? @map("id_atractivo")
+  order Int @map("orden")
+  visitDate DateTime? @map("fecha_visita") @db.Date
+  notes String? @map("notas") @db.Text
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  // Extensiones del contrato anterior de planificador y tramos.
+  durationMin Int? @default(120) @map("duracion_min")
+  trip Trip @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  city City @relation(fields: [cityId], references: [id], onDelete: Restrict)
+  attraction Attraction? @relation(fields: [attractionId], references: [id], onDelete: SetNull)
+  outgoingSegments TripSegment[] @relation("SegmentOrigin")
+  incomingSegments TripSegment[] @relation("SegmentDestination")
+
+  @@unique([tripId, order])
+  @@index([tripId])
+  @@index([cityId])
+  @@index([attractionId])
+  @@map("itinerarios")
+}
+
+// Tres tablas AUXILIARES de compatibilidad, fuera de las diez entidades conceptuales.
+model PasswordResetToken {
+  id Int @id @default(autoincrement())
+  userId Int @map("id_usuario")
+  tokenHash String @unique @map("hash_token") @db.Char(64)
+  expiresAt DateTime @map("fecha_expiracion")
+  usedAt DateTime? @map("fecha_uso")
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+
+  @@index([userId])
+  @@map("tokens_recuperacion")
+}
+
+model SiteNotice {
+  id BigInt @id @default(autoincrement()) @db.UnsignedBigInt
+  title String @map("titulo") @db.VarChar(160)
+  content String @map("contenido") @db.Text
+  active Boolean @default(false) @map("activo")
+  createdAt DateTime @default(now()) @map("fecha_creacion")
+  updatedAt DateTime @updatedAt @map("fecha_actualizacion")
+
+  @@index([active])
+  @@map("avisos_sitio")
+}
+
+model TripSegment {
+  id Int @id @default(autoincrement())
+  tripId Int @map("id_viaje")
+  originStopId Int @map("id_parada_origen")
+  destinationStopId Int @map("id_parada_destino")
+  order Int @map("orden")
+  transportMode String @map("modo_transporte") @db.VarChar(20)
+  estimatedDistanceKm Decimal? @map("distancia_estimada_km") @db.Decimal(10, 1)
+  estimatedMinutes Int? @map("duracion_estimada_min")
+  isDemo Boolean @default(true) @map("es_demo")
+  trip Trip @relation(fields:[tripId],references:[id],onDelete:Cascade)
+  originStop ItineraryStop @relation("SegmentOrigin",fields:[originStopId],references:[id],onDelete:Cascade)
+  destinationStop ItineraryStop @relation("SegmentDestination",fields:[destinationStopId],references:[id],onDelete:Cascade)
+
+  @@index([tripId])
+  @@index([originStopId])
+  @@index([destinationStopId])
+  @@map("tramos_viaje")
+}

@@ -54,7 +54,7 @@ export async function sendResetEmail(email, token) {
  try {
   const result = await transport.sendMail({
     from: settings.from, to: email,
-   subject: 'Restablece tu contraseña · EcoTurismo Inteligente',
+    subject: 'Restablece tu contraseña · TRAVELIA',
    text: `Solicitaste cambiar tu contraseña. Abre este enlace en los próximos 30 minutos:\n\n${url}\n\nSolo se puede usar una vez. Si no lo solicitaste, ignora este correo.`
   });
   if (!result.accepted?.length) throw new Error('Correo no aceptado');

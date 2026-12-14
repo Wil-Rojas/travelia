@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {Link,useNavigate} from 'react-router-dom';
 import {useAdminAuth} from '../context/AdminAuthContext';
 
@@ -6,12 +6,16 @@ export default function AdminLogin(){
  const {reason,login,logout}=useAdminAuth();
  const navigate=useNavigate();
  const [email,setEmail]=useState(''),[password,setPassword]=useState('');
- const [busy,setBusy]=useState(false),[error,setError]=useState('');
- // Volver al acceso siempre exige credenciales, incluso dentro de la misma pestaña.
- useEffect(()=>{void logout(reason);},[logout]);
+  const [busy,setBusy]=useState(false),[error,setError]=useState('');
+  const enteringPanel=useRef(false);
+  // Volver al acceso siempre exige credenciales, incluso dentro de la misma pestaña.
+  useEffect(()=>{void logout(reason);},[logout]);
+  // Si se abandona el formulario con un login aún pendiente, invalida esa
+  // generación. La respuesta tardía será revocada por AdminAuthContext.
+  useEffect(()=>()=>{if(!enteringPanel.current)void logout();},[logout]);
  async function submit(event){
   event.preventDefault();setError('');setBusy(true);
-   try{await login(email,password);setPassword('');navigate('/admin',{replace:true});}
+    try{await login(email,password);enteringPanel.current=true;setPassword('');navigate('/admin',{replace:true});}
   catch(err){setError(err.message);}
   finally{setBusy(false);}
  }

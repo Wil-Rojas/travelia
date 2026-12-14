@@ -2,10 +2,12 @@ import {useState} from 'react';
 import {Link,useNavigate,useSearchParams} from 'react-router-dom';
 import {ArrowRight,Eye,EyeOff,AlertCircle} from 'lucide-react';
 import {useAuth} from '../context/AuthContext';
+import {useAdminAuth} from '../context/AdminAuthContext';
 import {siteMedia} from '../data/media';
 
 export default function AuthPage(){
- const {user,login,register}=useAuth();
+  const {user,login,register}=useAuth();
+  const {login:loginAdmin,user:adminUser}=useAdminAuth();
  const navigate=useNavigate();
  const [params]=useSearchParams();
  const [mode,setMode]=useState('login');
@@ -22,17 +24,22 @@ export default function AuthPage(){
   event.preventDefault();
   setError('');setBusy(true);
   try{
-   if(mode==='register')await register(name,email,password);
-   else await login(email,password);
-   navigate(next,{replace:true});
+    if(mode==='register'){await register(name,email,password);navigate(next,{replace:true});}
+    else {
+     const account=await login(email,password);
+     if(account.role==='admin'){
+      try{await loginAdmin(email,password);navigate('/admin',{replace:true});}
+      catch{navigate('/admin/login',{replace:true});}
+     }else navigate(next,{replace:true});
+    }
   }catch(requestError){setError(requestError.message)}
   finally{setBusy(false)}
  };
 
- if(user)return <section className="container page-message">
+  if(user)return <section className="container page-message">
   <span className="kicker">Tu cuenta</span>
   <h1>Ya tienes una sesión iniciada.</h1>
-  <Link to="/mis-viajes" className="btn btn-primary">Ver mis viajes <ArrowRight size={16}/></Link>
+   <Link to={user.role==='admin'?(adminUser?'/admin':'/admin/login'):'/mis-viajes'} className="btn btn-primary">{user.role==='admin'?'Ir al panel administrativo':'Ver mis viajes'} <ArrowRight size={16}/></Link>
  </section>;
 
  return <div className="auth-page">
@@ -40,7 +47,7 @@ export default function AuthPage(){
    <img src={siteMedia.auth.src} alt={siteMedia.auth.alt}/>
    <div className="auth-photo-shade" aria-hidden="true"/>
    <div className="auth-photo-copy">
-    <span className="kicker light">EcoTurismo Inteligente</span>
+     <span className="kicker light">TRAVELIA · El mundo está por descubrir</span>
     <h2>Los viajes que valen la pena empiezan por un buen plan.</h2>
     <p>Guarda tus itinerarios y vuelve a ellos cuando quieras.</p>
    </div>

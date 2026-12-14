@@ -1,5 +1,9 @@
 import {defineConfig} from '@playwright/test';
 
+if(!/^travelia_s03_[a-f0-9]{16}$/.test(process.env.DB_NAME||'')||process.env.TRAVELIA_TEST_DB_CONFIRMED!=='true'||!['127.0.0.1','localhost','::1'].includes(process.env.DB_HOST||'127.0.0.1')){
+ throw new Error('Playwright de escritura requiere la base local aislada creada por scripts/verify-session03.mjs.');
+}
+
 export default defineConfig({
  testDir:'./tests/e2e',fullyParallel:false,workers:1,timeout:60_000,
  reporter:'list',use:{baseURL:'http://127.0.0.1:5175',headless:true,trace:'off'},

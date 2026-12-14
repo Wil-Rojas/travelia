@@ -15,7 +15,7 @@ export function AuthProvider({children}){
   return()=>{cancel=true};
  },[token]);
  const finish=(data)=>{localStorage.setItem('eco_token',data.token);setToken(data.token);setUser(data.user);setLoading(false)};
- const login=async(email,password)=>finish(await request('/auth/login',{method:'POST',body:{email,password}}));
+  const login=async(email,password)=>{const data=await request('/auth/login',{method:'POST',body:{email,password}});finish(data);return data.user;};
  const register=async(name,email,password)=>finish(await request('/auth/register',{method:'POST',body:{name,email,password}}));
  const logout=()=>{localStorage.removeItem('eco_token');setToken('');setUser(null)};
  return <AuthContext.Provider value={{token,user,loading,login,register,logout}}>{children}</AuthContext.Provider>;

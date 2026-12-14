@@ -8,8 +8,10 @@ node_modules/
 .env.*
 **/.env
 **/.env.*
+!.env.example
 
 # Archivos generados
+/generated/prisma/
 dist/
 build/
 coverage/
@@ -23,9 +25,14 @@ coverage/
 # Copias y archivos comprimidos
 *.zip
 *.bak
-*backup*.sql
+
 *dump*.sql
+
+# Archivo heredado con una actualización de cuenta particular: no publicarlo.
+/sql/phpmyadmin.sql
 
 # Archivos del sistema
 .DS_Store
 Thumbs.db
+
+/src/generated/prisma

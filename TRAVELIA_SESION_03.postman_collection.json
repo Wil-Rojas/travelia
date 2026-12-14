@@ -1,0 +1,121 @@
+{
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "type":  "string",
+                         "value":  "http://localhost:4000"
+                     }
+                 ],
+    "info":  {
+                 "description":  "Rutas públicas de prueba. TRAVELIA_HTTP_ONLY=true permite ejecutarlas sin base de datos. No incluye autenticación ni credenciales.",
+                 "name":  "TRAVELIA - Sesión 03 (solo diagnóstico)",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "item":  [
+                 {
+                     "name":  "Inicio HTTP",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/"
+                                 }
+                 },
+                 {
+                     "name":  "Salud",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/health"
+                                 }
+                 },
+                 {
+                     "name":  "Diagnóstico auth",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/test/auth"
+                                 }
+                 },
+                 {
+                     "name":  "Diagnóstico users",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/test/users"
+                                 }
+                 },
+                 {
+                     "name":  "Diagnóstico countries",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/test/countries"
+                                 }
+                 },
+                 {
+                     "name":  "Diagnóstico cities",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/test/cities"
+                                 }
+                 },
+                 {
+                     "name":  "Diagnóstico categories",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/test/categories"
+                                 }
+                 },
+                 {
+                     "name":  "Diagnóstico attractions",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/test/attractions"
+                                 }
+                 },
+                 {
+                     "name":  "Diagnóstico experiences",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/test/experiences"
+                                 }
+                 },
+                 {
+                     "name":  "Diagnóstico dishes",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/test/dishes"
+                                 }
+                 },
+                 {
+                     "name":  "Diagnóstico weather",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/test/weather"
+                                 }
+                 },
+                 {
+                     "name":  "Diagnóstico trips",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/test/trips"
+                                 }
+                 },
+                 {
+                     "name":  "Diagnóstico itineraries",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/test/itineraries"
+                                 }
+                 },
+                 {
+                     "name":  "Diagnóstico favorites",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/test/favorites"
+                                 }
+                 },
+                 {
+                     "name":  "Diagnóstico admin",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/test/admin"
+                                 }
+                 }
+             ]
+}

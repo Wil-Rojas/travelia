@@ -1,0 +1,15 @@
+{
+  "name": "TRAVELIA — Explora y planifica",
+  "short_name": "TRAVELIA",
+  "description": "Consulta destinos y planifica viajes con fuentes identificadas.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f9f3",
+  "theme_color": "#33691e",
+  "icons": [
+    {"src":"/icons/travelia-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/icons/travelia-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}

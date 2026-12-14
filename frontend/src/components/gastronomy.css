@@ -1,0 +1,215 @@
+﻿.gastro {
+    --gastro-green: #285943;
+    --gastro-light: #f2f7f2;
+    --gastro-border: #d7e4da;
+    color: #243b2e;
+}
+
+.gastronomy-page{padding-block:clamp(28px,5vw,64px)}
+.gastronomy-selector{display:grid;gap:10px;max-width:640px;margin-bottom:28px;padding:clamp(18px,3vw,30px);border:1px solid #d7e4da;border-radius:18px;background:#f2f7f2}
+.gastronomy-selector label{font-weight:700;color:#285943}
+.gastronomy-selector select{min-height:48px;width:100%;background:#fff;color:#243b2e}
+.gastronomy-selector p{margin:0;line-height:1.55}
+.gastronomy-error{margin-bottom:24px}
+
+.gastro-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    border-radius: 18px;
+    background: var(--gastro-green);
+    color: #fff;
+    margin-bottom: 22px;
+}
+
+.gastro-header h3 {
+    color: #fff;
+    font-family: "Bree Serif", Georgia, serif;
+    font-size: clamp(1.6rem,3vw,2.3rem);
+    margin: 7px 0;
+}
+
+.gastro-header .kicker,
+.gastro-header p {
+    color: #e8f5eb;
+}
+
+.gastro-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.gastro-tabs button,
+.gastro-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #fff;
+    color: var(--gastro-green);
+    border: 1px solid var(--gastro-border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gastro-tabs button[aria-pressed="true"],
+.gastro-action {
+    background: var(--gastro-green);
+    color: #fff;
+}
+
+.gastro-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--gastro-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    background: #fff;
+}
+
+.gastro-search input {
+    border: 0;
+    background: transparent;
+    width: 100%;
+    padding: 8px;
+    font: inherit;
+    color: #243b2e;
+}
+
+.gastro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.gastro-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--gastro-border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 14px #1837270d;
+}
+
+.gastro-card-symbol {
+    display: grid;
+    place-items: center;
+    min-height: 100px;
+    background: var(--gastro-light);
+    color: var(--gastro-green);
+}
+
+.gastro-card-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1;
+}
+
+.gastro-card-body h4 {
+    margin: 0;
+    font-family: "Bree Serif",Georgia,serif;
+    font-size: 1.35rem;
+    overflow-wrap: anywhere;
+}
+
+.gastro-category {
+    color: var(--gastro-green);
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.gastro-action {
+    width: 100%;
+    margin-top: auto;
+}
+
+.gastro-detail {
+    padding: clamp(14px,3vw,26px);
+    margin-top: 24px;
+    border: 1px solid var(--gastro-border);
+    border-radius: 18px;
+    background: var(--gastro-light);
+}
+
+.gastro-detail h4 {
+    font-family: "Bree Serif",Georgia,serif;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.gastro-detail figure {
+    margin: 0 0 20px;
+}
+
+.gastro-detail img {
+    display: block;
+    width: 100%;
+    max-height: 440px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.gastro-detail figcaption {
+    font-size: .8rem;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+.gastro-ingredients {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.gastro-ingredients a {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px;
+    border: 1px solid var(--gastro-border);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--gastro-green);
+}
+
+.gastro-ingredients small {
+    font-size: .75rem;
+}
+
+.gastro-wiki {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.gastro button:focus-visible,
+.gastro a:focus-visible,
+.gastro input:focus-visible,
+.gastronomy-selector select:focus-visible {
+    outline: 3px solid #387a55;
+    outline-offset: 3px;
+}
+
+.gastro button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+@media(max-width:520px) {
+    .gastro-header {padding: 18px;}
+    .gastro-tabs button {flex: 1;}
+}

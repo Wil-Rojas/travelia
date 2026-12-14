@@ -7,7 +7,8 @@ import {migrate} from './migrations.js';
 // XAMPP crea la base local; Aiven puede usar una base existente con TLS.
 const DB_NAME = process.env.DB_NAME || 'ecoturismo_db';
 if (!/^[A-Za-z0-9_]+$/.test(DB_NAME)) throw new Error('DB_NAME solo puede contener letras, números y guiones bajos.');
-const skipCreate = process.env.DB_SKIP_CREATE === 'true';
+const readOnly = process.env.TRAVELIA_READ_ONLY === 'true';
+const skipCreate = readOnly || process.env.DB_SKIP_CREATE === 'true';
 const caPath = process.env.DB_SSL_CA_PATH?.trim();
 let ssl;
 if (caPath) {
@@ -138,6 +139,7 @@ CREATE TABLE IF NOT EXISTS trip_segments (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 `;
 
+if (!readOnly) {
 for (const statement of schemaSql.split(/;\s*\n/).map(value => value.trim()).filter(Boolean)) {
   await pool.query(statement);
 }
@@ -176,6 +178,7 @@ const insert = `INSERT IGNORE INTO destinations
   VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`;
 for (const v of d) {
   await pool.query(insert, [...v.slice(0, 10), JSON.stringify(v[10]), v[11], v[12]]);
+}
 }
 
 export const formatDest = row => row ? ({
@@ -296,10 +299,10 @@ export async function writeTrip({ id = randomUUID(), userId, title, startDate, e
     const [existsRows] = await conn.query('SELECT id FROM trips WHERE id = ? AND user_id = ? LIMIT 1', [id, userId]);
     if (existsRows.length) {
       await conn.query(`UPDATE trips SET title=?,start_date=?,end_date=?,transport_mode=?,route_source=?,route_geometry_json=?,route_total_km=?,route_total_minutes=?,route_calculated_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=?`,
-        [title, startDate, endDate, mode, route?.source || 'demo', serializeGeometry(route?.geometry), route?.totalKm ?? null, route?.totalMinutes ?? null, id, userId]);
+         [title, startDate, endDate, mode, route?.source || 'unavailable', serializeGeometry(route?.geometry), route?.totalKm ?? null, route?.totalMinutes ?? null, id, userId]);
     } else {
       await conn.query(`INSERT INTO trips(id,user_id,title,start_date,end_date,transport_mode,route_source,route_geometry_json,route_total_km,route_total_minutes,route_calculated_at) VALUES(?,?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP)`,
-        [id, userId, title, startDate, endDate, mode, route?.source || 'demo', serializeGeometry(route?.geometry), route?.totalKm ?? null, route?.totalMinutes ?? null]);
+         [id, userId, title, startDate, endDate, mode, route?.source || 'unavailable', serializeGeometry(route?.geometry), route?.totalKm ?? null, route?.totalMinutes ?? null]);
     }
 
     await conn.query('DELETE FROM trip_segments WHERE trip_id = ?', [id]);
@@ -314,17 +317,13 @@ export async function writeTrip({ id = randomUUID(), userId, title, startDate, e
     }
 
     for (let i = 0; i < ids.length - 1; i++) {
-      const origin = destinationCache.get(stops[i].destination_id);
-      const dest = destinationCache.get(stops[i + 1].destination_id);
-      const fallback = estimateDistance(origin, dest, mode);
-      const segment = route?.segments?.[i];
+       const segment = route?.segments?.[i];
       const distance = segment?.distanceKm == null ? NaN : Number(segment.distanceKm);
       const minutes = segment?.durationMinutes == null ? NaN : Number(segment.durationMinutes);
-      const usable = Number.isFinite(distance) && distance >= 0 && Number.isFinite(minutes) && minutes >= 0;
       await conn.query(`INSERT INTO trip_segments
         (id,trip_id,origin_stop_id,destination_stop_id,position,transport_mode,estimated_distance_km,estimated_minutes,is_demo)
         VALUES(?,?,?,?,?,?,?,?,?)`,
-        [randomUUID(), id, ids[i], ids[i + 1], i, mode, mode === 'flight' ? (Number.isFinite(distance) ? distance : null) : usable ? distance : fallback.km, mode === 'flight' ? null : usable ? Math.round(minutes) : fallback.minutes, mode === 'flight' ? 0 : usable ? Number(segment?.demo ?? route?.demo ?? false) : 1]);
+         [randomUUID(), id, ids[i], ids[i + 1], i, mode, Number.isFinite(distance) && distance >= 0 ? distance : null, mode === 'flight' ? null : Number.isFinite(minutes) && minutes >= 0 ? Math.round(minutes) : null, Number(segment?.demo ?? route?.demo ?? false)]);
     }
 
     await conn.commit();

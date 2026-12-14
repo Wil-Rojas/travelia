@@ -1,0 +1,1375 @@
+{
+  "database": {
+    "nombre": "ecoturismo_db",
+    "codificacion": "utf8mb4",
+    "intercalacion": "utf8mb4_general_ci",
+    "version": "10.4.32-MariaDB"
+  },
+  "tables": [
+    {
+      "TABLE_NAME": "destinations",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "utf8mb4_unicode_ci"
+    },
+    {
+      "TABLE_NAME": "password_resets",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "utf8mb4_unicode_ci"
+    },
+    {
+      "TABLE_NAME": "password_reset_tokens",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "utf8mb4_unicode_ci"
+    },
+    {
+      "TABLE_NAME": "schema_migrations",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "utf8mb4_general_ci"
+    },
+    {
+      "TABLE_NAME": "site_notices",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "utf8mb4_unicode_ci"
+    },
+    {
+      "TABLE_NAME": "trips",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "utf8mb4_unicode_ci"
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "utf8mb4_unicode_ci"
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "utf8mb4_unicode_ci"
+    },
+    {
+      "TABLE_NAME": "users",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "utf8mb4_unicode_ci"
+    }
+  ],
+  "columns": [
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "PRI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "name",
+      "COLUMN_TYPE": "varchar(160)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "region",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "country",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "lat",
+      "COLUMN_TYPE": "decimal(9,6)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "lon",
+      "COLUMN_TYPE": "decimal(9,6)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "category",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "description",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "duration",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "altitude",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "highlights_json",
+      "COLUMN_TYPE": "longtext",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "photo_url",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "featured",
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "provider",
+      "COLUMN_TYPE": "varchar(30)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "place_type",
+      "COLUMN_TYPE": "varchar(30)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "country_code",
+      "COLUMN_TYPE": "char(2)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "COLUMN_NAME": "city",
+      "COLUMN_TYPE": "varchar(160)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinos",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinos",
+      "COLUMN_NAME": "nombre",
+      "COLUMN_TYPE": "varchar(160)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinos",
+      "COLUMN_NAME": "region",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinos",
+      "COLUMN_NAME": "pais",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinos",
+      "COLUMN_NAME": "latitud",
+      "COLUMN_TYPE": "decimal(9,6)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinos",
+      "COLUMN_NAME": "longitud",
+      "COLUMN_TYPE": "decimal(9,6)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinos",
+      "COLUMN_NAME": "categoria",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinos",
+      "COLUMN_NAME": "descripcion",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinos",
+      "COLUMN_NAME": "duracion",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinos",
+      "COLUMN_NAME": "altitud",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinos",
+      "COLUMN_NAME": "atractivos_json",
+      "COLUMN_TYPE": "longtext",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinos",
+      "COLUMN_NAME": "url_foto",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "destinos",
+      "COLUMN_NAME": "destacado",
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "paradas_viaje",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "paradas_viaje",
+      "COLUMN_NAME": "viaje_id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "paradas_viaje",
+      "COLUMN_NAME": "destino_id",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "paradas_viaje",
+      "COLUMN_NAME": "posicion",
+      "COLUMN_TYPE": "smallint(6)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "paradas_viaje",
+      "COLUMN_NAME": "fecha_visita",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "paradas_viaje",
+      "COLUMN_NAME": "duracion_min",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "paradas_viaje",
+      "COLUMN_NAME": "notas",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "password_resets",
+      "COLUMN_NAME": "user_id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "PRI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "password_resets",
+      "COLUMN_NAME": "token_hash",
+      "COLUMN_TYPE": "char(64)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "UNI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "password_resets",
+      "COLUMN_NAME": "expires_at",
+      "COLUMN_TYPE": "bigint(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "password_reset_tokens",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "password_reset_tokens",
+      "COLUMN_NAME": "user_id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "password_reset_tokens",
+      "COLUMN_NAME": "token_hash",
+      "COLUMN_TYPE": "char(64)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "UNI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "password_reset_tokens",
+      "COLUMN_NAME": "expires_at",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "password_reset_tokens",
+      "COLUMN_NAME": "used_at",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "password_reset_tokens",
+      "COLUMN_NAME": "created_at",
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "schema_migrations",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "PRI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "schema_migrations",
+      "COLUMN_NAME": "applied_at",
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "site_notices",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "bigint(20) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "site_notices",
+      "COLUMN_NAME": "title",
+      "COLUMN_TYPE": "varchar(160)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "site_notices",
+      "COLUMN_NAME": "content",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "site_notices",
+      "COLUMN_NAME": "is_active",
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "site_notices",
+      "COLUMN_NAME": "created_at",
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "site_notices",
+      "COLUMN_NAME": "updated_at",
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": "on update current_timestamp()"
+    },
+    {
+      "TABLE_NAME": "tramos_viaje",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "tramos_viaje",
+      "COLUMN_NAME": "viaje_id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "tramos_viaje",
+      "COLUMN_NAME": "parada_origen_id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "tramos_viaje",
+      "COLUMN_NAME": "parada_destino_id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "tramos_viaje",
+      "COLUMN_NAME": "posicion",
+      "COLUMN_TYPE": "smallint(6)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "tramos_viaje",
+      "COLUMN_NAME": "modo_transporte",
+      "COLUMN_TYPE": "varchar(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "tramos_viaje",
+      "COLUMN_NAME": "distancia_estimada_km",
+      "COLUMN_TYPE": "decimal(10,1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "tramos_viaje",
+      "COLUMN_NAME": "minutos_estimados",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "tramos_viaje",
+      "COLUMN_NAME": "es_demo",
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trips",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "PRI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trips",
+      "COLUMN_NAME": "user_id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trips",
+      "COLUMN_NAME": "title",
+      "COLUMN_TYPE": "varchar(160)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trips",
+      "COLUMN_NAME": "start_date",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trips",
+      "COLUMN_NAME": "end_date",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trips",
+      "COLUMN_NAME": "transport_mode",
+      "COLUMN_TYPE": "varchar(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trips",
+      "COLUMN_NAME": "status",
+      "COLUMN_TYPE": "varchar(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trips",
+      "COLUMN_NAME": "created_at",
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trips",
+      "COLUMN_NAME": "updated_at",
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trips",
+      "COLUMN_NAME": "route_source",
+      "COLUMN_TYPE": "varchar(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trips",
+      "COLUMN_NAME": "route_geometry_json",
+      "COLUMN_TYPE": "longtext",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trips",
+      "COLUMN_NAME": "route_total_km",
+      "COLUMN_TYPE": "decimal(10,1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trips",
+      "COLUMN_NAME": "route_total_minutes",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trips",
+      "COLUMN_NAME": "route_calculated_at",
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "PRI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "COLUMN_NAME": "trip_id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "COLUMN_NAME": "origin_stop_id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "COLUMN_NAME": "destination_stop_id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "COLUMN_NAME": "position",
+      "COLUMN_TYPE": "smallint(6)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "COLUMN_NAME": "transport_mode",
+      "COLUMN_TYPE": "varchar(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "COLUMN_NAME": "estimated_distance_km",
+      "COLUMN_TYPE": "decimal(10,1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "COLUMN_NAME": "estimated_minutes",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "COLUMN_NAME": "is_demo",
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "PRI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "COLUMN_NAME": "trip_id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "COLUMN_NAME": "destination_id",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "COLUMN_NAME": "position",
+      "COLUMN_TYPE": "smallint(6)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "COLUMN_NAME": "visit_date",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "COLUMN_NAME": "duration_min",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "COLUMN_NAME": "notes",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "users",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "PRI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "users",
+      "COLUMN_NAME": "name",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "users",
+      "COLUMN_NAME": "email",
+      "COLUMN_TYPE": "varchar(254)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "UNI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "users",
+      "COLUMN_NAME": "password_hash",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "users",
+      "COLUMN_NAME": "created_at",
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "users",
+      "COLUMN_NAME": "auth_version",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "users",
+      "COLUMN_NAME": "role",
+      "COLUMN_TYPE": "varchar(16)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "users",
+      "COLUMN_NAME": "is_active",
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "nombre",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "correo",
+      "COLUMN_TYPE": "varchar(254)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "contrasena_hash",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "fecha_creacion",
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "viajes",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "viajes",
+      "COLUMN_NAME": "usuario_id",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "viajes",
+      "COLUMN_NAME": "titulo",
+      "COLUMN_TYPE": "varchar(160)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "viajes",
+      "COLUMN_NAME": "fecha_inicio",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "viajes",
+      "COLUMN_NAME": "fecha_fin",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "viajes",
+      "COLUMN_NAME": "modo_transporte",
+      "COLUMN_TYPE": "varchar(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "viajes",
+      "COLUMN_NAME": "estado",
+      "COLUMN_TYPE": "varchar(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "viajes",
+      "COLUMN_NAME": "fecha_creacion",
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "viajes",
+      "COLUMN_NAME": "fecha_actualizacion",
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "NO",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    }
+  ],
+  "keys": [
+    {
+      "TABLE_NAME": "destinations",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "password_resets",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "user_id",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "password_resets",
+      "INDEX_NAME": "token_hash",
+      "COLUMN_NAME": "token_hash",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "password_reset_tokens",
+      "INDEX_NAME": "idx_reset_user",
+      "COLUMN_NAME": "user_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "password_reset_tokens",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "password_reset_tokens",
+      "INDEX_NAME": "token_hash",
+      "COLUMN_NAME": "token_hash",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "schema_migrations",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "site_notices",
+      "INDEX_NAME": "idx_notices_active",
+      "COLUMN_NAME": "is_active",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "site_notices",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "trips",
+      "INDEX_NAME": "idx_trip_user",
+      "COLUMN_NAME": "user_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "trips",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "INDEX_NAME": "idx_segments_destination",
+      "COLUMN_NAME": "destination_stop_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "INDEX_NAME": "idx_segments_origin",
+      "COLUMN_NAME": "origin_stop_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "INDEX_NAME": "idx_segments_trip",
+      "COLUMN_NAME": "trip_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "INDEX_NAME": "idx_stops_destination",
+      "COLUMN_NAME": "destination_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "INDEX_NAME": "idx_stops_trip",
+      "COLUMN_NAME": "trip_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "INDEX_NAME": "idx_stops_trip",
+      "COLUMN_NAME": "position",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "INDEX_NAME": "uq_trip_stops_position",
+      "COLUMN_NAME": "trip_id",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "INDEX_NAME": "uq_trip_stops_position",
+      "COLUMN_NAME": "position",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "TABLE_NAME": "users",
+      "INDEX_NAME": "idx_users_role_active",
+      "COLUMN_NAME": "role",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "users",
+      "INDEX_NAME": "idx_users_role_active",
+      "COLUMN_NAME": "is_active",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2
+    },
+    {
+      "TABLE_NAME": "users",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "users",
+      "INDEX_NAME": "uq_users_email",
+      "COLUMN_NAME": "email",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1
+    }
+  ],
+  "relations": [
+    {
+      "TABLE_NAME": "password_resets",
+      "COLUMN_NAME": "user_id",
+      "REFERENCED_TABLE_NAME": "users",
+      "REFERENCED_COLUMN_NAME": "id",
+      "DELETE_RULE": "CASCADE",
+      "UPDATE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "password_reset_tokens",
+      "COLUMN_NAME": "user_id",
+      "REFERENCED_TABLE_NAME": "users",
+      "REFERENCED_COLUMN_NAME": "id",
+      "DELETE_RULE": "CASCADE",
+      "UPDATE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "trips",
+      "COLUMN_NAME": "user_id",
+      "REFERENCED_TABLE_NAME": "users",
+      "REFERENCED_COLUMN_NAME": "id",
+      "DELETE_RULE": "CASCADE",
+      "UPDATE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "COLUMN_NAME": "destination_stop_id",
+      "REFERENCED_TABLE_NAME": "trip_stops",
+      "REFERENCED_COLUMN_NAME": "id",
+      "DELETE_RULE": "CASCADE",
+      "UPDATE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "COLUMN_NAME": "origin_stop_id",
+      "REFERENCED_TABLE_NAME": "trip_stops",
+      "REFERENCED_COLUMN_NAME": "id",
+      "DELETE_RULE": "CASCADE",
+      "UPDATE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "COLUMN_NAME": "trip_id",
+      "REFERENCED_TABLE_NAME": "trips",
+      "REFERENCED_COLUMN_NAME": "id",
+      "DELETE_RULE": "CASCADE",
+      "UPDATE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "COLUMN_NAME": "destination_id",
+      "REFERENCED_TABLE_NAME": "destinations",
+      "REFERENCED_COLUMN_NAME": "id",
+      "DELETE_RULE": "RESTRICT",
+      "UPDATE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "COLUMN_NAME": "trip_id",
+      "REFERENCED_TABLE_NAME": "trips",
+      "REFERENCED_COLUMN_NAME": "id",
+      "DELETE_RULE": "CASCADE",
+      "UPDATE_RULE": "RESTRICT"
+    }
+  ],
+  "constraints": [
+    {
+      "TABLE_NAME": "destinations",
+      "CONSTRAINT_NAME": "highlights_json",
+      "CONSTRAINT_TYPE": "CHECK"
+    },
+    {
+      "TABLE_NAME": "destinations",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "CONSTRAINT_TYPE": "PRIMARY KEY"
+    },
+    {
+      "TABLE_NAME": "password_resets",
+      "CONSTRAINT_NAME": "fk_password_resets_user",
+      "CONSTRAINT_TYPE": "FOREIGN KEY"
+    },
+    {
+      "TABLE_NAME": "password_resets",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "CONSTRAINT_TYPE": "PRIMARY KEY"
+    },
+    {
+      "TABLE_NAME": "password_resets",
+      "CONSTRAINT_NAME": "token_hash",
+      "CONSTRAINT_TYPE": "UNIQUE"
+    },
+    {
+      "TABLE_NAME": "password_reset_tokens",
+      "CONSTRAINT_NAME": "fk_reset_user",
+      "CONSTRAINT_TYPE": "FOREIGN KEY"
+    },
+    {
+      "TABLE_NAME": "password_reset_tokens",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "CONSTRAINT_TYPE": "PRIMARY KEY"
+    },
+    {
+      "TABLE_NAME": "password_reset_tokens",
+      "CONSTRAINT_NAME": "token_hash",
+      "CONSTRAINT_TYPE": "UNIQUE"
+    },
+    {
+      "TABLE_NAME": "schema_migrations",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "CONSTRAINT_TYPE": "PRIMARY KEY"
+    },
+    {
+      "TABLE_NAME": "site_notices",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "CONSTRAINT_TYPE": "PRIMARY KEY"
+    },
+    {
+      "TABLE_NAME": "trips",
+      "CONSTRAINT_NAME": "chk_trips_transport_mode",
+      "CONSTRAINT_TYPE": "CHECK"
+    },
+    {
+      "TABLE_NAME": "trips",
+      "CONSTRAINT_NAME": "fk_trips_user",
+      "CONSTRAINT_TYPE": "FOREIGN KEY"
+    },
+    {
+      "TABLE_NAME": "trips",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "CONSTRAINT_TYPE": "PRIMARY KEY"
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "CONSTRAINT_NAME": "fk_segments_destination",
+      "CONSTRAINT_TYPE": "FOREIGN KEY"
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "CONSTRAINT_NAME": "fk_segments_origin",
+      "CONSTRAINT_TYPE": "FOREIGN KEY"
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "CONSTRAINT_NAME": "fk_segments_trip",
+      "CONSTRAINT_TYPE": "FOREIGN KEY"
+    },
+    {
+      "TABLE_NAME": "trip_segments",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "CONSTRAINT_TYPE": "PRIMARY KEY"
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "CONSTRAINT_NAME": "fk_stops_destination",
+      "CONSTRAINT_TYPE": "FOREIGN KEY"
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "CONSTRAINT_NAME": "fk_stops_trip",
+      "CONSTRAINT_TYPE": "FOREIGN KEY"
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "CONSTRAINT_TYPE": "PRIMARY KEY"
+    },
+    {
+      "TABLE_NAME": "trip_stops",
+      "CONSTRAINT_NAME": "uq_trip_stops_position",
+      "CONSTRAINT_TYPE": "UNIQUE"
+    },
+    {
+      "TABLE_NAME": "users",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "CONSTRAINT_TYPE": "PRIMARY KEY"
+    },
+    {
+      "TABLE_NAME": "users",
+      "CONSTRAINT_NAME": "uq_users_email",
+      "CONSTRAINT_TYPE": "UNIQUE"
+    }
+  ],
+  "counts": [
+    {
+      "tabla": "destinations",
+      "registros": 82
+    },
+    {
+      "tabla": "password_resets",
+      "registros": 0
+    },
+    {
+      "tabla": "password_reset_tokens",
+      "registros": 1
+    },
+    {
+      "tabla": "schema_migrations",
+      "registros": 2
+    },
+    {
+      "tabla": "site_notices",
+      "registros": 1
+    },
+    {
+      "tabla": "trips",
+      "registros": 4
+    },
+    {
+      "tabla": "trip_segments",
+      "registros": 6
+    },
+    {
+      "tabla": "trip_stops",
+      "registros": 10
+    },
+    {
+      "tabla": "users",
+      "registros": 2
+    }
+  ]
+}

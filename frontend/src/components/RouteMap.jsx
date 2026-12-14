@@ -28,7 +28,7 @@ export default function RouteMap({destinations=[],geometry=null,mode='driving'})
   <MapContainer center={stopPoints[0]||[-9.19,-75.015]} zoom={stops.length?8:5} scrollWheelZoom={false} className="route-map-canvas">
    <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/>
    <FitRoute points={line.length>1?line:stopPoints}/>
-   {line.length>1&&<Polyline positions={line} pathOptions={{color:mode==='flight'?'#65538c':'#b45e42',weight:4,opacity:.92,dashArray:mode==='flight'||!routePoints.length?'9 8':undefined}}/>}
+   {line.length>1&&<Polyline positions={line} pathOptions={{color:mode==='flight'?'#33691E':'#689F38',weight:4,opacity:.92,dashArray:mode==='flight'||!routePoints.length?'9 8':undefined}}/>}
    {mode==='flight'&&air.arcs.map((arc,index)=><Marker key={`plane-${index}`} position={arc[32]} icon={divIcon({className:'air-map-marker',html:'<span aria-hidden="true">✈</span>',iconSize:[30,30],iconAnchor:[15,15]})}><Popup>Conexión aérea orientativa. No representa un vuelo disponible.</Popup></Marker>)}
    {stops.map((destination,index)=><Marker key={`${destination.id}-${index}`} position={stopPoints[index]} icon={markerIcon(index)}><Popup><strong>{index+1}. {destination.name}</strong><br/>{destination.region}, {destination.country}</Popup></Marker>)}
   </MapContainer>

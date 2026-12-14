@@ -9,7 +9,7 @@ const processes=[
  p.on('error',e=>console.error(`[${name}] ${e.message}`));
  return p;
 });
-console.log('\nEcoTurismo Inteligente');
+console.log('\nTRAVELIA');
 console.log('Sitio web: http://localhost:5173');
 console.log('Servidor : http://localhost:4000/api/health');
 console.log('APIs externas: se activan si sus claves están en backend/.env.\n');

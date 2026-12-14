@@ -313,6 +313,29 @@ export const siteMedia = {
   ceviche: photo('ceviche', 'Ceviche peruano servido en un plato blanco')
 };
 
+// Fotografías geolocalizadas en sus fichas originales de Wikimedia Commons.
+// Licencias y páginas de origen: ver README.md (atribución también junto a cada imagen).
+export const worldMedia = {
+  paris: {src:'/images/world/paris.jpg',alt:'Vista panorámica de París desde la Torre Eiffel al atardecer',author:'Alexander Kachkaev',photoUrl:'https://commons.wikimedia.org/wiki/File:Panorama_from_the_Eiffel_Tower_at_the_sunset,_Paris_20_April_2013.jpg',license:'CC BY 2.0',licenseUrl:'https://creativecommons.org/licenses/by/2.0/'},
+  tokyo: {src:'/images/world/tokyo.jpg',alt:'Panorama urbano de Minato, Tokio, Japón',author:'David Kernan',photoUrl:'https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan.jpg',license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/'},
+  rio: {src:'/images/world/rio.jpg',alt:'Ipanema y Leblon desde Morro Dois Irmãos, Río de Janeiro',author:'Wilfredo Rodríguez (Wilfredor)',photoUrl:'https://commons.wikimedia.org/wiki/File:Ipanema_and_Leblon_as_seen_from_Morro_Dois_Irm%C3%A3os,_with_Lagoa_and_Cantagalo_in_the_background,_Rio_de_Janeiro,_Brazil.jpg',license:'CC0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/'},
+  rome: {src:'/images/world/rome.jpg',alt:'El Coliseo de Roma, Italia',author:'Wilfredo Rodríguez (Wilfredor)',photoUrl:'https://commons.wikimedia.org/wiki/File:Colosseum_of_Rome,_Italy.jpg',license:'CC0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/'},
+  madrid: {src:'/images/world/madrid.jpg',alt:'Panorámica del centro urbano de Madrid, España',author:'Dmitry Dzhus',photoUrl:'https://commons.wikimedia.org/wiki/File:Madrid_(38624991251).jpg',license:'CC BY 2.0',licenseUrl:'https://creativecommons.org/licenses/by/2.0/',wikidataUrl:'https://www.wikidata.org/wiki/Q2807'}
+};
+
+export function verifiedWorldMedia(destination){
+   // Una previsualización geográfica no verifica que el homónimo tenga esta foto.
+   if(!destination||destination.preview||destination.external||destination.category!=='Ciudad')return null;
+   const code=destination?.country_code||destination?.countryCode;
+   const name=String(destination?.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+   const entries={'c-7':{code:'FR',name:'paris',photo:worldMedia.paris},
+      'c-8':{code:'IT',name:'roma',photo:worldMedia.rome},
+      'c-9':{code:'ES',name:'madrid',photo:worldMedia.madrid},
+     'c-10':{code:'JP',name:'tokio',photo:worldMedia.tokyo}};
+   const match=entries[destination.id];
+   return match?.code===code&&match.name===name?match.photo:null;
+}
+
 export const destinationMedia = {
   'machu-picchu': {
     hero: photo('destinations/machu-picchu'),
@@ -364,19 +387,20 @@ export const experienceMedia = {
 };
 
 export function mediaForDestination(destination) {
-  return destinationMedia[destination?.id] || null;
-}
-
-export function heroForDestination(destination) {
-  return mediaForDestination(destination)?.hero || {
-    src: destination?.photo_url || null,
-    alt: destination ? `${destination.name}, ${destination.region}` : siteMedia.hero.alt,
-    author: null,
-    authorUrl: null,
-    photoUrl: null
-  };
-}
-
-export function galleryForDestination(destination) {
-  return mediaForDestination(destination)?.gallery || [];
+   if(!destination||destination.preview||destination.external)return null;
+   // Los archivos del catálogo histórico usan slugs; Prisma expone IDs de ciudad
+   // y atractivo. Relacionar solo las entidades curatoriales conocidas, verificando
+   // simultáneamente ID, país, nombre y tipo. Nunca usar una búsqueda por nombre.
+   const catalog={
+     'c-1':{code:'PE',name:'Cusco',category:'Ciudad',key:'cusco'},
+     'c-2':{code:'PE',name:'Arequipa',category:'Ciudad',key:'arequipa'},
+     'c-3':{code:'PE',name:'Lima',category:'Ciudad',key:'lima'},
+     'a-3':{code:'PE',name:'Machu Picchu',category:'Historia',key:'machu-picchu'}
+   };
+   const known=catalog[destination.id];
+   if(known)return destination.country_code===known.code&&destination.name===known.name&&destination.category===known.category
+     ?destinationMedia[known.key]:null;
+   // Compatibilidad con los slugs del catálogo heredado, sin aplicarlos a
+   // previsualizaciones del proveedor ni a nuevos registros Prisma homónimos.
+   return destinationMedia[destination.id]||null;
 }

@@ -1,0 +1,22 @@
+node --test test/session04.test.js test/diagnostics.test.js
+Código de salida: 0
+✔ aplicación HTTP y trece rutas académicas sin importar ni consultar MySQL (100.7849ms)
+▶ CRUD académico en memoria y 13 diagnósticos sin SQL
+  ✔ listar semilla y consultar ID (43.2709ms)
+  ✔ crear con ID único y mantener datos entre peticiones (20.4382ms)
+  ✔ filtros nombre ciudad categoría y validación (17.3612ms)
+  ✔ actualizar, desactivar y ocultar recurso (7.3885ms)
+  ✔ IDs inexistentes, inválidos y JSON inválido (4.211ms)
+  ✔ CRUD de ciudades y referencias existentes (12.9291ms)
+  ✔ 13 rutas académicas intactas (13.5283ms)
+✔ CRUD académico en memoria y 13 diagnósticos sin SQL (138.2064ms)
+✔ CRUD ausente sin opt-in y en producción (29.5401ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 371.2599
+

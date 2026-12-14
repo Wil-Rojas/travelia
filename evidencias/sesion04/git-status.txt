@@ -1,0 +1,68 @@
+git status --short
+Código de salida: 0
+ M .gitignore
+ M README.md
+ M backend/.gitignore
+ M backend/package.json
+ M backend/src/database.js
+ M backend/src/passwordReset.js
+ M backend/src/server.js
+ M backend/test/api.test.js
+ M backend/test/databaseConnection.test.js
+ M backend/test/security.test.js
+ M frontend/index.html
+ M frontend/public/images/destination-fallback.svg
+ D frontend/public/images/hero-mountains.png
+ D frontend/public/images/logo.png
+ M frontend/src/App.jsx
+ M frontend/src/components/AdminLayout.jsx
+ M frontend/src/components/Common.jsx
+ M frontend/src/components/RouteMap.jsx
+ M frontend/src/data/destinationPhotos.js
+ M frontend/src/data/media.js
+ M frontend/src/main.jsx
+ M frontend/src/pages/AuthPage.jsx
+ M frontend/src/pages/Destination.jsx
+ M frontend/src/pages/Explore.jsx
+ M frontend/src/pages/Home.jsx
+ M frontend/src/styles.css
+ M iniciar-windows.bat
+ M package-lock.json
+ M playwright.config.js
+ M scripts/dev.mjs
+ M tests/e2e/app.spec.js
+?? DIAGNOSTICO_TRAVELIA.md
+?? REFERENCIA_VISUAL.txt
+?? SESION_03_RESULTADOS.md
+?? SESION_04_RESULTADOS.md
+?? TRAVELIA_SESION_03.postman_collection.json
+?? TRAVELIA_SESION_04.postman_collection.json
+?? backend/.env.example
+?? backend/README.md
+?? backend/package-lock.json
+?? backend/scripts/check-syntax.js
+?? backend/scripts/require-isolated-db.js
+?? backend/scripts/verify-isolated.mjs
+?? backend/src/app.js
+?? backend/src/business.js
+?? backend/src/modules/
+?? backend/src/routes/
+?? backend/test/diagnostics.test.js
+?? backend/test/session04.test.js
+?? evidencias.zip
+?? evidencias/
+?? frontend/public/favicon.svg
+?? frontend/public/fonts/bree-serif-OFL.txt
+?? frontend/public/fonts/bree-serif-latin-400-normal.woff2
+?? frontend/public/fonts/bree-serif-latin-ext-400-normal.woff2
+?? frontend/public/images/world/
+?? frontend/src/data/continents.js
+?? frontend/src/travelia.css
+?? playwright.evidence.config.js
+?? playwright.readonly.config.js
+?? scripts/prepare-backend-publication.mjs
+?? scripts/session04-evidence.mjs
+?? scripts/verify-session03.mjs
+?? tests/evidence/
+?? tests/readonly/
+

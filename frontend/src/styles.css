@@ -1,5 +1,5 @@
 @font-face{
- font-family:"Montserrat";
+  font-family:"Montserrat";
  font-style:normal;
  font-weight:400 900;
  font-display:swap;
@@ -14,12 +14,28 @@
  src:url("/fonts/montserrat-latin.woff2") format("woff2");
  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+@font-face{
+  font-family:"Bree Serif";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("/fonts/bree-serif-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF,U+2C60-2C7F;
+}
+@font-face{
+  font-family:"Bree Serif";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("/fonts/bree-serif-latin-400-normal.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122;
+}
 :root{
  --forest:#173c2f;
  --forest-deep:#102b22;
  --leaf:#4f6b55;
- --terracotta:#b45e42;
- --terracotta-dark:#95472f;
+  --terracotta:#689F38;
+  --terracotta-dark:#33691E;
  --cream:#ffffff;
  --paper:#ffffff;
  --white:#ffffff;
@@ -29,7 +45,7 @@
  --line-strong:#c7bfae;
  --sand:#e9e2d3;
  --font-sans:"Montserrat","Segoe UI",Inter,"Helvetica Neue",Arial,sans-serif;
- --font-serif:"Georgia","Iowan Old Style","Times New Roman",serif;
+  --font-serif:"Bree Serif",Georgia,"Times New Roman",serif;
  --max:1200px;
  --radius:8px;
  --radius-lg:14px;
@@ -318,3 +334,7 @@ h1,h2{font-family:var(--font-serif);font-weight:400;letter-spacing:-.025em}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+.currency-page{padding-block:3rem 5rem}.currency-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;align-items:end;margin-top:1.5rem}.currency-form label{display:grid;gap:.5rem}.currency-form button{min-height:3rem}.currency-page .planner-card{margin-top:1.5rem}
+.country-info{margin-block:1.5rem;padding:1.5rem;border:1px solid #dbe8dc;border-radius:1rem;background:#f7faf5}.country-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1rem 0}.country-info-grid div{min-width:0}.country-info-grid dt{font-size:.85rem;color:#436c52}.country-info-grid dd{margin:.3rem 0 0;overflow-wrap:anywhere}.country-city-search{display:grid;gap:.5rem;max-width:25rem}.country-city-list{list-style:none;padding:0;display:grid;gap:.6rem}.country-city-list li{border-bottom:1px solid #dbe8dc;padding-block:.4rem}
+.country-info-grid>div{padding:1rem;border:1px solid #dbe8dc;border-radius:var(--radius-md,12px);background:#fff;align-self:start}.country-info-grid dt{font-weight:700;color:var(--forest)}.country-info-grid dd{line-height:1.55}.country-favorite-action{margin-block:1rem}.country-favorite-action .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px}.country-timezones{margin-top:.65rem}.country-timezones summary{color:var(--forest);font-weight:700;cursor:pointer}.country-timezones ul{padding-left:1.3rem;max-height:12rem;overflow:auto;margin:.5rem 0 0}.country-city-list button,.tourism-article button{background:var(--forest);border:1px solid var(--forest);border-radius:var(--radius-md,12px);color:#fff;font:inherit;font-size:.85rem;font-weight:700;padding:.65rem .9rem;min-height:44px;cursor:pointer}.country-city-list button:hover,.tourism-article button:hover{background:var(--primary-dark)}.country-city-list button:focus-visible,.tourism-article button:focus-visible,.country-timezones summary:focus-visible{outline:3px solid var(--primary-color);outline-offset:3px}
+.tourism-list{list-style:none;padding:0;display:grid;gap:.8rem}.tourism-list li{padding-block:.6rem;border-bottom:1px solid var(--line)}.tourism-list button{border:0;background:none;color:var(--primary-color);text-decoration:underline;cursor:pointer}.tourism-article{margin-block:1rem}.tourism-article img{max-width:100%;max-height:350px;object-fit:contain}.tourism-article figcaption{font-size:.8rem}

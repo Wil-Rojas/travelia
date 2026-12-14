@@ -6,26 +6,36 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "check": "node --check src/server.js && node --check src/database.js && node --check src/integrations.js && node --check src/places.js && node --check src/passwordReset.js && node --check src/migrations.js && node --check src/rateLimit.js && node --check src/admin.js && node --check src/adminDatabase.js && node --check src/adminSessions.js && node --check scripts/verify-mail.js",
+    "check": "node scripts/check-syntax.js",
     "verify:integrations": "node scripts/verify-integrations.js",
+    "verify:ors": "node scripts/verify-ors-key.mjs",
+    "verify:tourism": "node scripts/verify-tourism.mjs",
     "db:check": "node scripts/check-database.js",
+    "db:inspect:session05": "node scripts/inspect-session05.js",
     "mail:verify": "node scripts/verify-mail.js",
     "mail:test": "node scripts/verify-mail.js --send",
-    "test": "node --test test/*.test.js"
+    "test": "node scripts/require-isolated-db.js && node --test test/*.test.js",
+    "test:isolated": "node scripts/verify-isolated.mjs"
   },
   "engines": {
     "node": ">=22.13.0"
   },
   "dependencies": {
+    "@prisma/adapter-mariadb": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
-    "dotenv": "^16.4.7",
+    "dotenv": "^16.6.1",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
     "mysql2": "^3.24.6",
-    "nodemailer": "^10.2.1"
+    "nodemailer": "^10.2.1",
+    "pdfkit": "^0.21.0",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "prisma": "^7.10.1",
     "smtp-server": "^3.21.1"
   }
 }

@@ -6,6 +6,7 @@ import {useAuth} from '../context/AuthContext';
 import RouteMap from '../components/RouteMap';
 import PlaceAutocomplete from '../components/PlaceAutocomplete';
 import {ApiNotice,placeLabel} from '../components/Common';
+import CurrencyConverter from '../components/CurrencyConverter';
 
 const transport=[
  {id:'driving',label:'En auto',icon:Car},
@@ -60,7 +61,7 @@ export default function Planner(){
      const parsed=JSON.parse(pending);
      if(ok&&Array.isArray(parsed.stops)&&parsed.stops.length<=10){
       const restored={...DEFAULT_DRAFT,...parsed};
-      if(added&&list.some(d=>d.id===added)&&restored.stops.length<10)restored.stops=[...restored.stops,{destination_id:added,visit_date:restored.startDate,duration_min:120}];
+       if(added&&list.some(d=>d.id===added)&&restored.stops.length<10&&!restored.stops.some(stop=>stop.destination_id===added))restored.stops=[...restored.stops,{destination_id:added,visit_date:restored.startDate,duration_min:120}];
       setDraft(restored);setNotice('Recuperamos tu borrador. Puedes guardarlo cuando quieras.');
      }
     }catch{}
@@ -171,7 +172,7 @@ export default function Planner(){
    <div className="container">
     <span className="kicker">Planificador</span>
     <h1>Ordena tu recorrido.</h1>
-    <p>Elige fechas, destinos y transporte. Las rutas terrestres usan OpenRouteService o una estimación DEMO identificada. En avión se muestran conexiones orientativas, no vuelos disponibles.</p>
+     <p>Elige fechas, destinos y transporte. Las rutas terrestres usan OpenRouteService; si no está disponible, no se muestran distancias ni duraciones inventadas. En avión se muestran distancias geodésicas orientativas, no vuelos disponibles.</p>
    </div>
   </section>
 
@@ -246,10 +247,11 @@ export default function Planner(){
      <button type="button" className="btn btn-outline" onClick={calculate} disabled={loadingRoute||draft.stops.length<2}>{loadingRoute?<LoaderCircle className="spin" size={17}/>:<Route size={17}/>}Calcular recorrido</button>
      <button type="button" className="btn btn-primary" onClick={save} disabled={busy}>{busy?<LoaderCircle className="spin" size={17}/>:<Save size={17}/>} {editId?'Actualizar viaje':'Guardar itinerario'}</button>
     </div>
-    <p className="small-help">Guardar un itinerario requiere una cuenta gratuita. Si la ruta real no está disponible, la estimación se identifica como DEMO.</p>
+     <p className="small-help">Guardar un itinerario requiere una cuenta gratuita. Si la ruta real no está disponible, puedes guardar las paradas sin distancia ni tiempo de viaje.</p>
    </fieldset>
 
-   <div className="planner-preview">
+    <div className="planner-preview">
+     <CurrencyConverter/>
     <section className="preview-card">
      <div className="preview-head">
       <div><h2>Tu recorrido</h2><span>{draft.stops.length} {draft.stops.length===1?'parada':'paradas'}</span></div>
@@ -258,8 +260,8 @@ export default function Planner(){
       <RouteMap destinations={stopDests} geometry={estimate?.geometry} mode={draft.mode}/>
      <div className="preview-stats">
       <div><span>Paradas</span><strong>{draft.stops.length}</strong></div>
-       <div><span>{draft.mode==='flight'?'Distancia geodésica':estimate?.source==='openrouteservice'?'Distancia':'Distancia aprox.'}</span><strong>{estimate?`${estimate.totalKm} km`:'—'}</strong></div>
-      <div><span>{estimate?.source==='openrouteservice'?'Tiempo':'Tiempo aprox.'}</span><strong>{estimate?durationText(estimate.totalMinutes):'—'}</strong></div>
+        <div><span>{draft.mode==='flight'?'Distancia geodésica':'Distancia'}</span><strong>{estimate?.totalKm!=null?`${estimate.totalKm} km`:'—'}</strong></div>
+       <div><span>Tiempo</span><strong>{estimate?.totalMinutes!=null?durationText(estimate.totalMinutes):'No disponible'}</strong></div>
      </div>
       <ApiNotice kind="route" source={estimate?.source}/>
       {(estimate?.message||draft.mode==='flight')&&<p className="api-notice" role="status">{estimate?.message||'En avión: conexiones orientativas. No se comprueba que existan vuelos ni aeropuertos; no hay precios, horarios o duración disponibles.'}</p>}
@@ -276,7 +278,7 @@ export default function Planner(){
        <div>
         <strong>{destination.name}</strong>
         <p>{dateNice(draft.stops[index]?.visit_date||draft.startDate)}</p>
-        {estimate?.segments[index]&&<span className="leg-description">Siguiente tramo: {estimate.segments[index].distanceKm} km{estimate.segments[index].demo?' DEMO':''} · {durationText(estimate.segments[index].durationMinutes)}</span>}
+         {estimate?.segments[index]?.distanceKm!=null&&<span className="leg-description">Siguiente tramo: {estimate.segments[index].distanceKm} km{estimate.segments[index].demo?' DEMO':''}{estimate.segments[index].durationMinutes!=null?` · ${durationText(estimate.segments[index].durationMinutes)}`:''}</span>}
        </div>
       </div>):<p className="muted">Tus paradas aparecerán aquí cuando las añadas.</p>}
      </div>

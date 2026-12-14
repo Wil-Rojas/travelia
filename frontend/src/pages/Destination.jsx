@@ -4,6 +4,11 @@ import {ArrowLeft,ArrowRight,MapPin,Clock3,Mountain,CloudSun,Check,Thermometer,D
 import {request} from '../api';
 import {ApiNotice,DestinationCard,DestinationImage,placeLabel} from '../components/Common';
 import {useDestinationPhotos} from '../data/destinationPhotos';
+import CountryInfo from '../components/CountryInfo';
+import TourismInfo from '../components/TourismInfo';
+import GastronomyInfo from '../components/GastronomyInfo';
+import CityWikiInfo from '../components/CityWikiInfo';
+import {FavoriteButton} from './Favorites';
 
 export default function Destination(){
  const {id}=useParams();
@@ -11,13 +16,26 @@ export default function Destination(){
  const [d,setD]=useState(null);
  const [related,setRelated]=useState([]);
  const [error,setError]=useState('');
- const [weather,setWeather]=useState(null);
- const photoState=useDestinationPhotos(d);
+  const [weather,setWeather]=useState(null);
+  const [cityWikiPhoto,setCityWikiPhoto]=useState(null);
+  const [cityGeoLocation,setCityGeoLocation]=useState(null);
+  const [nearbyRequested,setNearbyRequested]=useState(false);
+  const [savingPreview,setSavingPreview]=useState(false);
+  const [previewError,setPreviewError]=useState('');
+  const resolvedLat=d?.lat??cityGeoLocation?.lat,resolvedLon=d?.lon??cityGeoLocation?.lon;
+  const photoState=useDestinationPhotos(d);
+
+  useEffect(()=>{
+    if(!d)return;
+    document.title=`${d.name}${d.country?`, ${d.country}`:''} | TRAVELIA`;
+    const meta=document.querySelector('meta[name="description"]');
+    if(meta)meta.content=`Consulta información disponible y fuentes de ${d.name}${d.country?`, ${d.country}`:''} en TRAVELIA. Planifica tu visita sin precios ni disponibilidad inventados.`;
+  },[d?.id,d?.name,d?.country]);
 
  useEffect(()=>{
   window.scrollTo(0,0);
   let active=true;
-  setD(null);setRelated([]);setError('');setWeather(null);
+   setD(null);setRelated([]);setError('');setWeather(null);setCityWikiPhoto(null);setCityGeoLocation(null);setNearbyRequested(false);setPreviewError('');
   Promise.all([request(`/destinations/${id}`),request('/destinations').catch(()=>({destinations:[]}))])
    .then(([one,all])=>{
     if(!active)return;
@@ -38,14 +56,14 @@ export default function Destination(){
  },[id]);
 
  useEffect(()=>{
-  if(!d)return;
+   if(!d||resolvedLat==null||resolvedLon==null)return;
   const controller=new AbortController();
   setWeather(null);
-  request(`/weather?lat=${encodeURIComponent(d.lat)}&lon=${encodeURIComponent(d.lon)}`,{signal:controller.signal})
+   request(`/weather?lat=${encodeURIComponent(resolvedLat)}&lon=${encodeURIComponent(resolvedLon)}`,{signal:controller.signal})
    .then(setWeather)
    .catch(()=>{if(!controller.signal.aborted)setWeather({source:'unavailable',message:'No se pudo consultar el clima en este momento.'})});
   return()=>controller.abort();
- },[d?.id]);
+  },[d?.id,resolvedLat,resolvedLon]);
 
  if(error)return <section className="container page-message">
   <span className="kicker">Destino no disponible</span>
@@ -57,12 +75,16 @@ export default function Destination(){
  if(!d)return <div className="container page-loading"><span>Cargando destino…</span></div>;
 
  const heroMedia=photoState.hero;
- const gallery=photoState.gallery;
+  const gallery=photoState.gallery.length?photoState.gallery:cityWikiPhoto?[{
+   src:cityWikiPhoto.url,alt:`Imagen vinculada a ${d.name} en Wikidata`,author:cityWikiPhoto.author,
+   photoUrl:cityWikiPhoto.fileUrl,license:cityWikiPhoto.license,licenseUrl:cityWikiPhoto.licenseUrl
+  }]:[];
  const forecast=weather?.forecast||[];
 
  return <>
   <section className="detail-hero">
-   <DestinationImage key={d.id} destination={d} priority showNote={false}/>
+     <DestinationImage key={d.id} destination={d} priority showNote={false}
+       verifiedMedia={photoState.status==='empty'&&cityWikiPhoto?{src:cityWikiPhoto.url,alt:`Imagen vinculada a ${d.name} en Wikidata`}:null}/>
    <div className="detail-shade" aria-hidden="true"/>
    <div className="container detail-hero-inner">
     <Link className="back-link light" to="/explorar"><ArrowLeft size={17}/> Volver a destinos</Link>
@@ -70,24 +92,30 @@ export default function Destination(){
     <h1>{d.name}</h1>
     <p className="detail-location"><MapPin size={17}/>{placeLabel(d)}</p>
    </div>
-   {heroMedia?.author
-    ?<a className="detail-credit" href={heroMedia.photoUrl||heroMedia.authorUrl} target="_blank" rel="noreferrer">{photoState.source==='unsplash'?'Foto de referencia: ':'Foto: '}{heroMedia.author} / Unsplash</a>
-    :photoState.status==='empty'?<span className="detail-credit">Imagen de referencia</span>:null}
+     {cityWikiPhoto&&photoState.status==='empty'?<a className="detail-credit" href={cityWikiPhoto.fileUrl} target="_blank" rel="noreferrer">Foto: {cityWikiPhoto.author} · {cityWikiPhoto.license} · Commons</a>:heroMedia?.author
+     ?<a className="detail-credit" href={heroMedia.photoUrl||heroMedia.authorUrl} target="_blank" rel="noreferrer">Foto: {heroMedia.author} · {heroMedia.license||'Unsplash'}</a>
+      :photoState.status==='empty'?<span className="detail-credit">Imagen del destino pendiente de verificación</span>:null}
   </section>
 
   <section className="container destination-content">
    <div className="destination-main">
     <div className="destination-intro">
      <span className="kicker">Sobre el destino</span>
-     <h2>{d.name}, {d.region}.</h2>
-     <p className="detail-desc">{d.description}</p>
+      <h2>{d.name}{d.region&&d.region!==d.name?`, ${d.region}`:''}.</h2>
+      <p className="detail-desc">{d.description||'Solo se dispone de la ubicación de este lugar; no hay descripción turística verificada.'}</p>
     </div>
 
     <div className="destination-facts">
-     <div><Clock3 size={19}/><span>Tiempo recomendado</span><strong>{d.duration}</strong></div>
-     <div><Mountain size={19}/><span>Altitud aproximada</span><strong>{d.altitude||'—'}</strong></div>
-     <div><MapPin size={19}/><span>Ubicación</span><strong>{placeLabel(d)}</strong></div>
-    </div>
+      <div><Clock3 size={19}/><span>Tiempo recomendado</span><strong>{d.duration&&d.duration!=='Por definir'?d.duration:'No disponible'}</strong></div>
+      <div><Mountain size={19}/><span>Altitud aproximada</span><strong>{d.altitude||(cityGeoLocation?.elevation!=null?`${cityGeoLocation.elevation} m (GeoNames)`:'—')}</strong></div>
+      <div><MapPin size={19}/><span>Ubicación</span><strong>{placeLabel(d)}</strong></div>
+     </div>
+     {cityGeoLocation&&<p className="page-note">Coordenadas GeoNames: {cityGeoLocation.lat}, {cityGeoLocation.lon}{cityGeoLocation.population!=null?` · población: ${cityGeoLocation.population.toLocaleString('es-PE')}`:''}. <a href={cityGeoLocation.sourceUrl} target="_blank" rel="noreferrer">Fuente GeoNames</a> · CC BY 4.0 · consultado: {new Date(cityGeoLocation.consultedAt).toLocaleString('es-PE')}. No se modificó el catálogo almacenado.</p>}
+     {d.country_code&&<CountryInfo code={d.country_code}/>}
+     {d.country_code&&<GastronomyInfo key={d.id} countryCode={d.country_code} countryName={d.country}/>}
+     <CityWikiInfo key={d.id} destination={d} onVerified={({photo,location})=>{setCityWikiPhoto(photo);setCityGeoLocation(location);}}/>
+     {d.country_code&&resolvedLat!=null&&resolvedLon!=null&&(d.lat!=null||nearbyRequested?<TourismInfo key={d.id} destination={{...d,lat:resolvedLat,lon:resolvedLon}}/>:
+       <section className="detail-section"><h3>Lugares cercanos</h3><p>Consulta OpenStreetMap solo si deseas conocer los puntos identificados junto a esta ciudad.</p><button type="button" onClick={()=>setNearbyRequested(true)}>Consultar lugares cercanos OSM</button></section>)}
 
     {d.highlights?.length>0&&<section className="detail-section destination-highlights">
      <span className="kicker">Para tu visita</span>
@@ -97,7 +125,7 @@ export default function Destination(){
      </ul>
     </section>}
 
-    <section className="detail-section weather-section">
+     <section className="detail-section weather-section" aria-label="Clima">
      <div className="detail-section-head">
       <div>
        <span className="kicker">Clima</span>
@@ -106,30 +134,39 @@ export default function Destination(){
       </div>
       <CloudSun size={24} aria-hidden="true"/>
      </div>
-     {weather?.source==='openweather'&&weather.current?<>
+     {(weather?.source==='openweather'||weather?.source==='openweather-cache')&&weather.current?<>
+      {weather.stale&&<p role="status">{weather.message} Última actualización: {new Date(weather.updatedAt).toLocaleString('es-PE')}.</p>}
       <div className="weather-live">
        <div className="weather-current">
-        <img src={weather.current.iconUrl} alt={weather.current.description}/>
+        {weather.current.iconUrl&&<img src={weather.current.iconUrl} alt={weather.current.description}/>}
         <div>
-         <span>En este momento</span>
+          <span>{weather.stale?'Última lectura guardada':'En este momento'}</span>
          <strong>{weather.current.temperatureC} °C</strong>
          <p>{weather.current.description}</p>
         </div>
        </div>
        <div className="weather-metrics">
-         <div><Thermometer size={18}/><span>Sensación térmica</span><strong>{weather.current.feelsLikeC??'—'} °C</strong></div>
-         <div><Droplets size={18}/><span>Humedad</span><strong>{weather.current.humidity??'—'}%</strong></div>
-         <div><Wind size={18}/><span>Viento</span><strong>{weather.current.windKph??'—'} km/h</strong></div>
+          <div><Thermometer size={18}/><span>Sensación térmica</span><strong>{weather.current.feelsLikeC==null?'No disponible':`${weather.current.feelsLikeC} °C`}</strong></div>
+          <div><Droplets size={18}/><span>Humedad</span><strong>{weather.current.humidity==null?'No disponible':`${weather.current.humidity}%`}</strong></div>
+           <div><Wind size={18}/><span>Viento</span><strong>{weather.current.windKph==null?'No disponible':`${weather.current.windKph} km/h`}</strong></div>
+           {weather.current.visibilityKm!=null&&<div><span>Visibilidad informada</span><strong>{weather.current.visibilityKm} km</strong></div>}
+        </div>
+        {(weather.current.sunriseUtc||weather.current.sunsetUtc)&&<p>Referencias solares del proveedor: {weather.current.sunriseUtc&&`amanecer ${new Date(weather.current.sunriseUtc).toLocaleTimeString('es-PE',{timeZone:'UTC',hour:'2-digit',minute:'2-digit'})} UTC`}{weather.current.sunriseUtc&&weather.current.sunsetUtc?' · ':''}{weather.current.sunsetUtc&&`atardecer ${new Date(weather.current.sunsetUtc).toLocaleTimeString('es-PE',{timeZone:'UTC',hour:'2-digit',minute:'2-digit'})} UTC`}. Verificar para la fecha y ubicación de la consulta.</p>}
        </div>
-      </div>
-      {forecast.length>0&&<div className="weather-forecast">
+       {weather.hourly?.length>0&&<><h4>Próximos intervalos de 3 horas (hasta 24 h)</h4><div className="weather-forecast">
+         {weather.hourly.map(slot=><div key={slot.utcTime}><strong>{slot.date} · {slot.localTime} (hora local indicada por OpenWeather)</strong>
+           <span>{slot.temperatureC} °C</span><small>{slot.description}</small>
+           {slot.precipitationProbabilityPercent!=null&&<small>Probabilidad de precipitación: {slot.precipitationProbabilityPercent}%</small>}
+           {slot.precipitationMm3h!=null&&<small>Precipitación prevista en 3 h: {slot.precipitationMm3h} mm</small>}</div>)}
+       </div></>}
+       {forecast.length>0&&<><h4>Muestra cercana al mediodía local; no son máximas ni mínimas diarias</h4><div className="weather-forecast">
        {forecast.map(day=><div key={day.date}>
         <img src={day.iconUrl} alt=""/>
         <strong>{new Date(`${day.date}T12:00:00`).toLocaleDateString('es-PE',{weekday:'long'})}</strong>
          <span>{day.temperatureC??'—'} °C</span>
         <small>{day.description}</small>
        </div>)}
-      </div>}
+       </div></>}
      </>:<div className="weather-unavailable">
       <CloudSun size={24}/>
       <div><strong>Clima no disponible</strong><p>{weather?.message||'Consultando información meteorológica…'}</p></div>
@@ -149,14 +186,14 @@ export default function Destination(){
       {gallery.map((photo,index)=><figure key={`${photo.photoUrl||photo.src}-${index}`}>
        <img src={photo.src} alt={photo.alt||`Fotografía de referencia de ${d.name}`} loading="lazy"/>
        <figcaption>
-        {photoState.source==='unsplash'?'Foto de referencia: ':photo.author?'Foto: ':''}
+         {photo.author?'Foto: ':''}
         {photo.authorUrl?<a href={photo.authorUrl} target="_blank" rel="noreferrer">{photo.author}</a>:photo.author}
-        {photo.author?' · ':''}<a href={photo.photoUrl||`https://unsplash.com/s/photos/${encodeURIComponent(d.name)}`} target="_blank" rel="noreferrer">Unsplash</a>
+          {photo.author?' · ':''}<a href={photo.licenseUrl||photo.photoUrl} target="_blank" rel="noreferrer">{photo.license||'Unsplash'}</a>
+          {photo.licenseUrl&&<> · <a href={photo.photoUrl} target="_blank" rel="noreferrer">Archivo original Commons</a></>}
        </figcaption>
       </figure>)}
-     </div>:<div className="gallery-empty"><span>{photoState.loading?'Buscando fotografías en Unsplash…':photoState.source==='fallback'?photoState.message||'No hay fotografías disponibles para este destino en este momento. Se muestra una imagen de referencia.':photoState.source==='local'?'Este destino tiene una imagen principal, pero no una galería adicional.':'No hay fotografías adicionales disponibles para este destino.'}</span></div>}
-     {photoState.source==='unsplash'&&<p className="photo-source">Fotografías de referencia obtenidas de Unsplash para “{d.name}”. Pueden mostrar escenas relacionadas y no garantizan representar el lugar exacto. <a href={`https://unsplash.com/s/photos/${encodeURIComponent(d.name)}`} target="_blank" rel="noreferrer">Ver más en Unsplash</a>.</p>}
-     {photoState.source==='fallback'&&<p className="photo-source">Unsplash no devolvió fotografías para este destino. La imagen mostrada es un respaldo visual y no representa el lugar. <a href={`https://unsplash.com/s/photos/${encodeURIComponent(d.name)}`} target="_blank" rel="noreferrer">Buscar en Unsplash</a>.</p>}
+      </div>:<div className="gallery-empty"><span>Este destino no tiene una galería de fotografías identificadas disponible.</span></div>}
+       {photoState.source==='unavailable'&&!gallery.length&&<p className="photo-source">No se publican resultados fotográficos no verificados para este lugar.</p>}
      {photoState.source==='local'&&<p className="photo-source">Fotografías del catálogo local con sus créditos correspondientes.</p>}
     </section>
    </div>
@@ -166,9 +203,15 @@ export default function Destination(){
      <span className="kicker">Planifica tu visita</span>
      <h2>Incluye {d.name} en tu recorrido.</h2>
      <p>Agrega este destino al planificador y revisa cómo se conecta con el resto de tus paradas.</p>
-     <div className="aside-actions">
-      <button className="btn btn-primary full" onClick={()=>navigate(`/planificar?add=${d.id}`)}>Agregar a mi viaje <ArrowRight size={16}/></button>
-      <a className="btn btn-outline full" target="_blank" rel="noreferrer" href={`https://www.openstreetmap.org/?mlat=${encodeURIComponent(d.lat)}&mlon=${encodeURIComponent(d.lon)}#map=11/${encodeURIComponent(d.lat)}/${encodeURIComponent(d.lon)}`}>Ver ubicación</a>
+      <div className="aside-actions">
+       <FavoriteButton destination={d}/>
+       {d.preview?<div><p>Previsualización: consulta sin guardado automático. Al seleccionar este destino se creará una referencia persistente con la procedencia del proveedor, si está identificada.</p>
+        <button className="btn btn-primary full" type="button" disabled={savingPreview} onClick={async()=>{setSavingPreview(true);setPreviewError('');
+          try{const {destination}=await request('/destinations/ensure',{method:'POST',body:{proof:d.proof}});navigate(`/planificar?add=${encodeURIComponent(destination.id)}`)}
+          catch(e){setPreviewError(e.message)}finally{setSavingPreview(false)}}}> {savingPreview?'Verificando destino…':'Agregar a mi viaje'} <ArrowRight size={16}/></button>
+        {previewError&&<p role="alert">{previewError}</p>}</div>:
+        <button className="btn btn-primary full" onClick={()=>navigate(`/planificar?add=${d.id}`)}>Agregar a mi viaje <ArrowRight size={16}/></button>}
+       {resolvedLat!=null&&resolvedLon!=null?<a className="btn btn-outline full" target="_blank" rel="noreferrer" href={`https://www.openstreetmap.org/?mlat=${encodeURIComponent(resolvedLat)}&mlon=${encodeURIComponent(resolvedLon)}#map=11/${encodeURIComponent(resolvedLat)}/${encodeURIComponent(resolvedLon)}`}>Ver ubicación</a>:<span>Mapa pendiente de coordenadas verificadas.</span>}
      </div>
     </div>
 
@@ -176,11 +219,11 @@ export default function Destination(){
      <span className="kicker">Datos prácticos</span>
      <div><span>Categoría</span><strong>{d.category}</strong></div>
      <div><span>Región</span><strong>{d.region}</strong></div>
-     <div><span>Tiempo recomendado</span><strong>{d.duration}</strong></div>
+      <div><span>Tiempo recomendado</span><strong>{d.duration&&d.duration!=='Por definir'?d.duration:'No disponible'}</strong></div>
      <div><span>Altitud</span><strong>{d.altitude||'—'}</strong></div>
     </div>
 
-     <p className="aside-note">{d.external?`Lugar identificado con ${d.provider==='photon'?'Photon / OpenStreetMap':'OpenWeather Geocoding'}. No incluye horarios, precios ni datos turísticos verificados; las imágenes de Unsplash son referencias visuales. `:''}El clima se consulta con OpenWeather. Las rutas terrestres usan OpenRouteService o una estimación DEMO; las conexiones aéreas son ilustrativas.</p>
+      <p className="aside-note">{d.external?`Lugar identificado con ${d.provider==='photon'?'Photon / OpenStreetMap':'OpenWeather Geocoding'}. No incluye horarios, precios ni datos turísticos verificados. `:''}El clima se consulta con OpenWeather. Las rutas terrestres usan OpenRouteService o una estimación DEMO; las conexiones aéreas son ilustrativas.</p>
    </aside>
   </section>
 
