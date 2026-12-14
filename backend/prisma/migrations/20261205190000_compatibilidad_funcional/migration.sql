@@ -1,10 +1,10 @@
 -- AlterTable
-ALTER TABLE `usuarios` ADD COLUMN `version_autenticacion` INTEGER NOT NULL DEFAULT 0;
+-- ya aplicado
 
 -- AlterTable
 ALTER TABLE `ciudades` ADD COLUMN `altitud_texto` VARCHAR(50) NULL,
     ADD COLUMN `destacado` BOOLEAN NOT NULL DEFAULT false,
-    ADD COLUMN `destacados_json` LONGTEXT NOT NULL DEFAULT '[]',
+    ADD COLUMN `destacados_json` LONGTEXT NOT NULL,
     ADD COLUMN `duracion` VARCHAR(50) NULL,
     ADD COLUMN `identificador_externo` VARCHAR(80) NULL,
     ADD COLUMN `proveedor` VARCHAR(30) NOT NULL DEFAULT 'catalog',
@@ -13,7 +13,7 @@ ALTER TABLE `ciudades` ADD COLUMN `altitud_texto` VARCHAR(50) NULL,
 
 -- AlterTable
 ALTER TABLE `atractivos` ADD COLUMN `destacado` BOOLEAN NOT NULL DEFAULT false,
-    ADD COLUMN `destacados_json` LONGTEXT NOT NULL DEFAULT '[]',
+    ADD COLUMN `destacados_json` LONGTEXT NOT NULL,
     ADD COLUMN `duracion` VARCHAR(50) NULL,
     ADD COLUMN `identificador_externo` VARCHAR(80) NULL,
     ADD COLUMN `latitud` DECIMAL(10, 7) NULL,
