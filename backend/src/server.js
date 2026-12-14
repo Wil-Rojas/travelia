@@ -27,7 +27,8 @@ const port=Number(process.env.PORT||4000);
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
    const listening=()=>console.log(`TRAVELIA API lista: http://localhost:${port}${session05?' · Prisma en base temporal aislada':httpOnly?' · Solo HTTP (sin MySQL ni rutas de negocio)':' · MySQL/MariaDB'}`);
   // La práctica CRUD solo escucha loopback, incluso si el entorno de desarrollo se ejecuta en una red.
-    const server=(prismaBusiness||httpOnly&&(process.env.TRAVELIA_SESSION04==='true'||session05))?app.listen(port,'127.0.0.1',listening):app.listen(port,listening);
+    const loopbackOnly = process.env.NODE_ENV !== 'production' && (prismaBusiness || (httpOnly && (process.env.TRAVELIA_SESSION04 === 'true' || session05)));
+    const server = loopbackOnly ? app.listen(port, '127.0.0.1', listening) : app.listen(port, listening);
  for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>{
    server.close(async()=>{
     try {await business?.closeDatabase?.();if(session05)(await import('./config/prisma.js')).closePrisma && await (await import('./config/prisma.js')).closePrisma();}
