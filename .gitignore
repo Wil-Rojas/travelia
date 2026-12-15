@@ -14,3 +14,6 @@ playwright-report/
 *.crt
 *.cer
 *.key
+
+!.env.production
+backend/public/

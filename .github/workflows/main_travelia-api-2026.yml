@@ -1,4 +1,4 @@
-name: Build and deploy Node.js app to Azure Web App - travelia-api-2026
+name: Build and deploy Fullstack app to Azure Web App - travelia-api-2026
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - 'main'
     paths:
       - 'backend/**'
+      - 'frontend/**'
       - '.github/workflows/main_travelia-api-2026.yml'
   workflow_dispatch:
 
@@ -18,7 +19,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Zip backend source
+      - name: Set up Node.js version
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+
+      - name: Build frontend and copy to backend/public
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+          mkdir -p ../backend/public
+          if [ -d "dist" ]; then
+            cp -r dist/* ../backend/public/
+          elif [ -d "build" ]; then
+            cp -r build/* ../backend/public/
+          else
+            echo "No se encontró carpeta dist ni build en frontend"
+            exit 1
+          fi
+
+      - name: Zip backend with compiled frontend
         working-directory: backend
         run: zip -r ../backend.zip . -x "node_modules/*" ".git/*"
 

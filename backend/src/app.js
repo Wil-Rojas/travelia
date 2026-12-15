@@ -1,6 +1,12 @@
 import express from 'express';
 import cors from 'cors';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { registerRoutes } from './routes/index.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const publicDir = path.join(__dirname, '../public');
 
 // Construir la aplicación no importa database.js ni abre conexiones.
 // Las rutas de negocio se registran desde business.js solo en el arranque completo.
@@ -16,6 +22,15 @@ export function createApp({ registerBusinessRoutes = () => {}, clientUrl = proce
   app.use('/api', (_req, res, next) => { res.set('Cache-Control', 'no-store'); res.set('X-Content-Type-Options', 'nosniff'); next(); });
   registerRoutes(app, registerBusinessRoutes, {databaseReady});
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Endpoint no encontrado.' }));
+
+  if (fs.existsSync(publicDir)) {
+    app.use(express.static(publicDir));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api')) return next();
+      return res.sendFile(path.join(publicDir, 'index.html'));
+    });
+  }
+
   app.use((err, _req, res, _next) => {
     if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'El formulario no contiene JSON válido.' });
     if (err.type === 'entity.too.large') return res.status(413).json({ error: 'El formulario es demasiado grande.' });
