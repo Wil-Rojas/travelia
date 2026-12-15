@@ -24,20 +24,21 @@ jobs:
         with:
           node-version: '24.x'
 
-      - name: Build frontend and copy to backend/public
-        working-directory: frontend
-        run: |
-          npm ci
-          npm run build
-          mkdir -p ../backend/public
-          if [ -d "dist" ]; then
-            cp -r dist/* ../backend/public/
-          elif [ -d "build" ]; then
-            cp -r build/* ../backend/public/
-          else
-            echo "No se encontró carpeta dist ni build en frontend"
-            exit 1
-          fi
+      - - name: Build frontend and copy to backend/public
+          working-directory: frontend
+          run: |
+            npm ci
+            npm run build
+            mkdir -p ../backend/public
+            if [ -d "dist" ]; then
+              cp -r dist/* ../backend/public/
+            elif [ -d "build" ]; then
+              cp -r build/* ../backend/public/
+            else
+              echo "No se encontró carpeta dist ni build en frontend"
+              exit 1
+            fi
+            chmod -R 755 ../backend/public
 
       - name: Zip backend with compiled frontend
         working-directory: backend
